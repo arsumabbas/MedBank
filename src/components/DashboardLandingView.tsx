@@ -29,10 +29,10 @@ import type { AuthUser, TestSession, UnifiedQBankItem } from '../types';
 import { authFetch } from '../lib/authClient';
 import {
   buildDisplayCatalogWithEditions,
-  getPlanLabel,
   normalizeStepTrack,
   type StepTrackFilter,
 } from '../lib/qbankCatalog';
+import { PlanTierBadge } from './PlanTierBadge';
 
 interface DashboardLandingViewProps {
   authUser: AuthUser | null;
@@ -537,17 +537,20 @@ export const DashboardLandingView: React.FC<DashboardLandingViewProps> = ({
                   {/* Unboxed Metadata + Equal-Width Primary Action */}
                   <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0 w-full sm:w-auto">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 min-w-0">
-                      <span
-                        className={
-                          item.isFree
-                            ? 'font-semibold text-emerald-700 dark:text-emerald-400'
-                            : 'font-semibold text-slate-700 dark:text-slate-200'
-                        }
-                      >
-                        {item.isFree
-                          ? 'Free'
-                          : `Paid${item.requiredPlan ? ` · ${getPlanLabel(item.requiredPlan)}` : ''}`}
-                      </span>
+                      {item.isFree ? (
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                          Free
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">
+                            Paid
+                          </span>
+                          {item.requiredPlan && (
+                            <PlanTierBadge plan={item.requiredPlan} size="xs" />
+                          )}
+                        </span>
+                      )}
                       <span aria-hidden="true">·</span>
                       {item.isLocked ? (
                         <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-medium">

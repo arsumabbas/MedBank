@@ -97,7 +97,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   };
 
   return (
-    <header className="min-h-13 bg-[#324991] dark:bg-[#213163] text-white border-b border-[#253770] dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none font-arial-greek sticky top-0 z-30 shadow-xs transition-colors">
+    <header className="min-h-13 bg-[#1B4B7A] dark:bg-[#133252] text-white border-b border-[#143A60] dark:border-[#0D233A] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none font-arial-greek sticky top-0 z-30 shadow-none transition-colors">
       {/* Left: Back Button (focused flows) or Mobile Menu Trigger & Title */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onBack ? (

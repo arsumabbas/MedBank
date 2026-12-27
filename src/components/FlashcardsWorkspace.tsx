@@ -38,7 +38,6 @@ import {
   Play,
   Plus,
   Quote,
-  Redo2,
   RemoveFormatting,
   RotateCcw,
   Search,
@@ -1082,39 +1081,62 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     return () => window.clearInterval(id);
   }, [studyingDeckId, studyAppearance.showTimer]);
 
+  const speechPollRef = useRef<number | null>(null);
+
+  const clearSpeechPoll = useCallback(() => {
+    if (speechPollRef.current !== null) {
+      window.clearInterval(speechPollRef.current);
+      speechPollRef.current = null;
+    }
+  }, []);
+
+  const handleStopSpeaking = useCallback(() => {
+    clearSpeechPoll();
+    stopSpeakingFlashcard();
+    setIsSpeaking(false);
+  }, [clearSpeechPoll]);
+
   const handleReadActiveCard = useCallback(() => {
     if (!activeCard) return;
+    clearSpeechPoll();
+    // Strictly read only the side currently visible to the user.
+    // On the front (!showAnswer), never read back/explanation and mask cloze answers as "blank".
     const text = showAnswer
       ? activeCard.sourceQuestion?.explanation ||
         activeCard.sourceQuestion?.educationalObjective ||
-        activeCard.back
+        (activeCard.cardType === 'cloze'
+          ? activeCard.back || activeCard.extra || activeCard.front
+          : activeCard.back)
       : activeCard.sourceQuestion?.stem || activeCard.front;
-    const ok = speakFlashcardText(text, studyAppearance.speechRate);
+    const ok = speakFlashcardText(text, studyAppearance.speechRate, {
+      revealCloze: showAnswer,
+    });
     setIsSpeaking(ok);
     if (ok && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const checkDone = window.setInterval(() => {
+      speechPollRef.current = window.setInterval(() => {
         if (!window.speechSynthesis.speaking) {
           setIsSpeaking(false);
-          window.clearInterval(checkDone);
+          clearSpeechPoll();
         }
       }, 400);
     }
-  }, [activeCard, showAnswer, studyAppearance.speechRate]);
+  }, [activeCard, showAnswer, studyAppearance.speechRate, clearSpeechPoll]);
 
-  const handleStopSpeaking = useCallback(() => {
-    stopSpeakingFlashcard();
-    setIsSpeaking(false);
-  }, []);
-
-  // Auto-read aloud when flipping or advancing card (when user enables it)
+  // Stop any previous speech whenever card or flip state changes; only auto-read if enabled.
   useEffect(() => {
-    if (!studyingDeckId || !activeCard || !studyAppearance.autoReadAloud) return;
+    if (!studyingDeckId || !activeCard) {
+      handleStopSpeaking();
+      return;
+    }
+    if (!studyAppearance.autoReadAloud) {
+      handleStopSpeaking();
+      return;
+    }
     handleReadActiveCard();
     return () => {
-      stopSpeakingFlashcard();
-      setIsSpeaking(false);
+      handleStopSpeaking();
     };
-  }, [studyingDeckId, activeCard?.id, showAnswer, studyAppearance.autoReadAloud, handleReadActiveCard]);
+  }, [studyingDeckId, activeCard?.id, showAnswer, studyAppearance.autoReadAloud, handleReadActiveCard, handleStopSpeaking]);
 
   const studyPalette = useMemo(
     () => resolveStudyPalette(studyAppearance),
@@ -2218,10 +2240,10 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
             />
           )}
 
-          {/* Clean, Zero-Collision Responsive Study Header */}
-          <header className="study-header relative z-30 bg-[#324991] dark:bg-[#213163] text-white border-b border-[#253770] dark:border-[#2e4282] px-2 sm:px-4 pt-[env(safe-area-inset-top)] min-h-14 flex items-center justify-between gap-2 shrink-0 select-none shadow-xs">
-            {/* Left Slot: Always-accessible Back Button + Full Deck Name & Topic in Top Nav Bar */}
-            <div className="flex items-center gap-2 min-w-0 flex-1">
+          {/* Clean, Zero-Collision Anki-Style Responsive Study Header */}
+          <header className="study-header relative z-30 bg-[#1B4B7A] dark:bg-[#133252] text-white border-b border-[#143A60] dark:border-[#0D233A] px-1.5 sm:px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 min-h-[58px] flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 select-none shadow-none">
+            {/* Left Slot: Back Button + Deck Name with Queue Counters Directly Below (Anki-style) */}
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={(e) => {
@@ -2230,78 +2252,82 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                 }}
                 aria-label="Back to decks"
                 title="Back to decks (Esc)"
-                className="relative z-20 inline-flex items-center gap-1.5 min-h-[40px] min-w-[40px] px-2 sm:px-2.5 rounded-sm hover:bg-white/15 active:bg-white/25 text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+                className="relative z-20 inline-flex items-center gap-1.5 h-9 min-w-[34px] sm:min-w-[40px] px-1.5 sm:px-2.5 rounded-sm hover:bg-white/15 active:bg-white/25 text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
               >
-                <ArrowLeft className="w-5 h-5 shrink-0" />
+                <ArrowLeft className="w-[19px] h-[19px] sm:w-5 sm:h-5 shrink-0" />
                 <span className="hidden sm:inline">Decks</span>
               </button>
-              <span aria-hidden="true" className="h-5 w-px bg-white/25 shrink-0" />
-              <div className="min-w-0 flex-1 flex flex-col justify-center leading-tight">
+              <span aria-hidden="true" className="h-6 w-px bg-white/22 shrink-0" />
+              <div className="min-w-0 flex-1 flex flex-col justify-center">
                 <span
                   title={deckHeaderName}
-                  className="text-[13.5px] sm:text-[15px] font-semibold tracking-tight truncate text-white"
+                  className="text-[13.5px] sm:text-[15px] font-semibold tracking-tight leading-[1.2] truncate text-white"
                 >
                   {deckHeaderName}
                 </span>
-                {activeCard?.topic && !studyAppearance.focusMode && (
-                  <span
-                    title={activeCard.topic}
-                    className="hidden sm:block text-[11.5px] opacity-75 truncate"
-                  >
-                    {activeCard.topic}
-                  </span>
+                {(!studyAppearance.focusMode || studyAppearance.showTimer) && (
+                  <div className="flex items-center gap-2 sm:gap-3 mt-[3px] min-w-0 font-mono-tabular text-[11.5px] sm:text-[12.5px] font-bold leading-none pointer-events-none">
+                    {!studyAppearance.focusMode && (
+                      <div className="inline-flex items-center gap-2.5 sm:gap-3 shrink-0">
+                        <span
+                          title="New"
+                          className={`inline-flex items-center gap-1 pb-[1px] text-sky-200 ${
+                            activeCard?.cardState === 'new'
+                              ? 'border-b-[1.5px] border-sky-300 text-sky-100'
+                              : 'opacity-80'
+                          }`}
+                        >
+                          <span className="hidden lg:inline text-[10px] font-semibold uppercase tracking-wide opacity-80">New</span>
+                          {studyCounts.newCount}
+                        </span>
+                        <span
+                          title="Learning"
+                          className={`inline-flex items-center gap-1 pb-[1px] text-orange-200 ${
+                            activeCard?.cardState === 'learning' || activeCard?.cardState === 'relearning'
+                              ? 'border-b-[1.5px] border-orange-300 text-orange-100'
+                              : 'opacity-80'
+                          }`}
+                        >
+                          <span className="hidden lg:inline text-[10px] font-semibold uppercase tracking-wide opacity-80">Learn</span>
+                          {studyCounts.learningCount}
+                        </span>
+                        <span
+                          title="Due"
+                          className={`inline-flex items-center gap-1 pb-[1px] text-emerald-200 ${
+                            activeCard?.cardState === 'review'
+                              ? 'border-b-[1.5px] border-emerald-300 text-emerald-100'
+                              : 'opacity-80'
+                          }`}
+                        >
+                          <span className="hidden lg:inline text-[10px] font-semibold uppercase tracking-wide opacity-80">Due</span>
+                          {studyCounts.dueCount}
+                        </span>
+                      </div>
+                    )}
+                    {studyAppearance.showTimer && (
+                      <span
+                        title="Session timer"
+                        className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-sm bg-black/20 text-[10.5px] sm:text-[11px] font-semibold opacity-95 shrink-0"
+                      >
+                        <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                        <span>{formattedSessionTimer}</span>
+                      </span>
+                    )}
+                    {activeCard?.topic && !studyAppearance.focusMode && (
+                      <span
+                        title={activeCard.topic}
+                        className="hidden xl:inline text-[11px] font-normal opacity-70 truncate min-w-0"
+                      >
+                        · {activeCard.topic}
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
 
-            {/* Center Slot: Calm Tabular Queue Counters (hidden in Focus Mode) + Optional Live Timer */}
-            <div className="flex items-center gap-3.5 sm:gap-5 font-mono-tabular text-[14px] sm:text-[15px] font-bold shrink-0 pointer-events-none">
-              {!studyAppearance.focusMode && (
-                <>
-                  <span
-                    title="New"
-                    className={`inline-flex items-center gap-1.5 pb-0.5 text-sky-200 ${
-                      activeCard?.cardState === 'new' ? 'border-b-2 border-sky-300 text-sky-100' : 'opacity-75'
-                    }`}
-                  >
-                    <span className="hidden xl:inline text-[11px] font-semibold uppercase tracking-wide opacity-80">New</span>
-                    {studyCounts.newCount}
-                  </span>
-                  <span
-                    title="Learning"
-                    className={`inline-flex items-center gap-1.5 pb-0.5 text-orange-200 ${
-                      activeCard?.cardState === 'learning' || activeCard?.cardState === 'relearning'
-                        ? 'border-b-2 border-orange-300 text-orange-100'
-                        : 'opacity-75'
-                    }`}
-                  >
-                    <span className="hidden xl:inline text-[11px] font-semibold uppercase tracking-wide opacity-80">Learn</span>
-                    {studyCounts.learningCount}
-                  </span>
-                  <span
-                    title="Due"
-                    className={`inline-flex items-center gap-1.5 pb-0.5 text-emerald-200 ${
-                      activeCard?.cardState === 'review' ? 'border-b-2 border-emerald-300 text-emerald-100' : 'opacity-75'
-                    }`}
-                  >
-                    <span className="hidden xl:inline text-[11px] font-semibold uppercase tracking-wide opacity-80">Due</span>
-                    {studyCounts.dueCount}
-                  </span>
-                </>
-              )}
-              {studyAppearance.showTimer && (
-                <span
-                  title="Session timer"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-black/20 text-[12px] font-semibold opacity-95"
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{formattedSessionTimer}</span>
-                </span>
-              )}
-            </div>
-
-            {/* Right Slot: Compact on Mobile (Aa + More), Full Stepper on Desktop */}
-            <div className="flex items-center justify-end gap-1 flex-1 min-w-0">
+            {/* Right Slot: Anki-style Action Bar (Undo, Edit, Aa, More on Mobile; Full Controls on Desktop) */}
+            <div className="flex items-center justify-end gap-0.5 sm:gap-1 shrink-0">
               {/* Desktop inline A− / % / A+ stepper */}
               <div
                 className="hidden md:inline-flex items-center rounded-sm bg-white/12 border border-white/15 mr-1 shrink-0"
@@ -2350,16 +2376,6 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                   className="w-9 h-9 flex items-center justify-center rounded-sm hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <Undo2 className="w-[18px] h-[18px]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRedo}
-                  disabled={redoStack.length === 0}
-                  title="Redo (Ctrl+Y)"
-                  aria-label="Redo"
-                  className="w-9 h-9 flex items-center justify-center rounded-sm hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                >
-                  <Redo2 className="w-[18px] h-[18px]" />
                 </button>
                 <button
                   type="button"
@@ -2432,8 +2448,21 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                 </button>
               </div>
 
-              {/* Mobile / compact controls: direct Edit + Aa font button + Vertical-Dots Menu */}
+              {/* Mobile / compact controls: Anki-style Undo + Edit + Aa + Vertical-Dots Menu */}
               <div className="flex md:hidden items-center gap-0.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUndo();
+                  }}
+                  disabled={undoStack.length === 0}
+                  aria-label="Undo"
+                  title="Undo"
+                  className="w-[36px] h-[36px] flex items-center justify-center rounded-sm hover:bg-white/15 active:bg-white/25 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <Undo2 className="w-[17px] h-[17px]" />
+                </button>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -2448,11 +2477,11 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                   disabled={!activeCard}
                   aria-label="Edit card"
                   title="Edit card"
-                  className={`min-w-[38px] h-[38px] flex items-center justify-center rounded-sm disabled:opacity-35 transition-colors duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
+                  className={`w-[34px] h-[36px] flex items-center justify-center rounded-sm disabled:opacity-35 transition-colors duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 ${
                     editBtnFlash ? 'bg-white/24' : 'bg-transparent hover:bg-white/15 active:bg-white/25'
                   }`}
                 >
-                  <Pencil className="w-[17px] h-[17px]" />
+                  <Pencil className="w-[16px] h-[16px]" />
                 </button>
                 <button
                   type="button"
@@ -2464,7 +2493,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                   }}
                   aria-label="Adjust text size"
                   title="Text size"
-                  className={`min-w-[38px] h-[38px] px-1.5 flex items-center justify-center rounded-sm text-[14px] font-bold tracking-tight transition-colors cursor-pointer ${
+                  className={`w-[34px] h-[36px] flex items-center justify-center rounded-sm text-[13.5px] font-bold tracking-tight transition-colors cursor-pointer ${
                     showFontPopover ? 'bg-white/24' : 'hover:bg-white/15 active:bg-white/25'
                   }`}
                 >
@@ -2480,11 +2509,11 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                   }}
                   aria-label="Study menu — themes, fonts & tools"
                   title="Themes, fonts & study options"
-                  className={`min-w-[38px] h-[38px] flex items-center justify-center rounded-sm transition-colors cursor-pointer ${
+                  className={`w-[34px] h-[36px] flex items-center justify-center rounded-sm transition-colors cursor-pointer ${
                     showStudyMenu ? 'bg-white/24' : 'hover:bg-white/15 active:bg-white/25'
                   }`}
                 >
-                  <MoreVertical className="w-5 h-5" />
+                  <MoreVertical className="w-[19px] h-[19px]" />
                 </button>
               </div>
             </div>
@@ -2569,11 +2598,9 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
             onChangeFontSize={setCardFontSize}
             deckName={deckHeaderName}
             canUndo={undoStack.length > 0}
-            canRedo={redoStack.length > 0}
             hasActiveCard={Boolean(activeCard)}
             isSpeaking={isSpeaking}
             onUndo={handleUndo}
-            onRedo={handleRedo}
             onEditCard={() => {
               if (activeCard) openEditCardModal(activeCard);
             }}
@@ -2699,7 +2726,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                     if (window.getSelection()?.toString()) return;
                     setShowAnswer(true);
                   }}
-                  className={`study-card-surface flex-1 w-full rounded-sm border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col shadow-2xs ${
+                  className={`study-card-surface flex-1 w-full rounded-xl border border-[#DDE2EB] dark:border-[#232B38] bg-white dark:bg-[#131822] px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col shadow-none ${
                     studyAppearance.textAlign === 'center' ? 'text-center' : ''
                   } ${studyAppearance.tapToFlip && !showAnswer ? 'cursor-pointer' : ''}`}
                 >
@@ -3003,13 +3030,13 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
 
           {/* Fixed Bottom Action Footer */}
           {activeCard && (
-            <footer className="study-footer bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-3 sm:px-6 lg:px-10 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shrink-0 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
+            <footer className="study-footer bg-white dark:bg-[#131822] border-t border-[#E2E5EB] dark:border-[#232B38] px-3 sm:px-6 lg:px-10 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shrink-0 shadow-none">
               <div className={`w-full ${studyWidthClass} mx-auto`}>
                 {!showAnswer ? (
                   <button
                     type="button"
                     onClick={() => setShowAnswer(true)}
-                    className="study-show-answer-btn w-full min-h-[54px] rounded-sm bg-[#324991] hover:bg-[#273a75] active:scale-[0.995] text-white text-base font-bold tracking-[0.01em] transition-all shadow-xs cursor-pointer"
+                    className="study-show-answer-btn w-full min-h-[54px] rounded-lg bg-[#1B4B7A] hover:bg-[#153D65] dark:bg-[#23578A] dark:hover:bg-[#2B66A1] active:scale-[0.995] text-white text-base font-bold tracking-[0.01em] transition-colors shadow-none cursor-pointer"
                   >
                     Show Answer
                   </button>
@@ -3456,8 +3483,8 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                     const isPressing = pressingDeckKey === node.key;
 
                     const tileSurface = isSubdeck
-                      ? 'bg-slate-50/75 dark:bg-slate-900/70 border-slate-200/90 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800/70'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-[#324991]/40 dark:hover:border-blue-500/40';
+                      ? 'bg-[#F7F8FA] hover:bg-[#EEF3F9] dark:bg-[#171D28] dark:hover:bg-[#1D2534] border-[#DCE0E8] dark:border-[#232B38] shadow-none'
+                      : 'bg-white dark:bg-[#131822] border-[#DDE2EB] hover:border-[#BFC9D9] dark:border-[#232B38] dark:hover:border-[#334155] shadow-none';
 
                     return (
                       <div key={node.key} className="space-y-1.5">
@@ -3481,8 +3508,8 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                           }}
                           className={`select-none grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_64px_64px_64px_96px] items-center gap-2.5 sm:gap-3 px-4 sm:px-5 ${
                             isSubdeck ? 'py-3' : 'py-3.5'
-                          } rounded-sm border transition-all duration-150 ${tileSurface} ${
-                            isPressing ? 'scale-[0.99] ring-2 ring-[#324991]/35 bg-slate-100/90 dark:bg-slate-800' : ''
+                          } rounded-xl border transition-colors duration-150 ${tileSurface} ${
+                            isPressing ? 'scale-[0.99] ring-2 ring-[#234B82]/35 dark:ring-[#5E8ED4]/35 bg-[#EEF3F9] dark:bg-[#1D2534]' : ''
                           }`}
                         >
                           {/* Tree Caret + Icon + Deck Title */}

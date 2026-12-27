@@ -353,10 +353,10 @@ export const SwipePreviewPane: React.FC<SwipePreviewPaneProps> = ({ preview, pan
     <div
       ref={paneRef}
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute inset-x-0 top-[52px] bottom-0 z-20 overflow-hidden bg-gradient-to-b from-[#fbfbfb] to-[#d7ddeb] dark:bg-none dark:bg-slate-950 ${
+      className={`pointer-events-none select-none absolute inset-x-0 top-[52px] bottom-0 z-20 overflow-hidden bg-[#F3F4F6] dark:bg-[#0D1117] ${
         isPrev
-          ? 'border-r border-slate-300/80 dark:border-slate-700/80 shadow-[10px_0_28px_-8px_rgba(15,23,42,0.22)] dark:shadow-[10px_0_32px_-8px_rgba(0,0,0,0.65)]'
-          : 'border-l border-slate-300/80 dark:border-slate-700/80 shadow-[-10px_0_28px_-8px_rgba(15,23,42,0.22)] dark:shadow-[-10px_0_32px_-8px_rgba(0,0,0,0.65)]'
+          ? 'border-r border-[#DDE2EB] dark:border-[#232B38] shadow-md'
+          : 'border-l border-[#DDE2EB] dark:border-[#232B38] shadow-md'
       }`}
       style={{
         visibility: 'hidden',

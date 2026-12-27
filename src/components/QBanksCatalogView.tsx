@@ -24,10 +24,10 @@ import {
 import type { AuthUser, UnifiedQBankItem } from '../types';
 import {
   buildDisplayCatalogWithEditions,
-  getPlanLabel,
   normalizeStepTrack,
   type StepTrackFilter,
 } from '../lib/qbankCatalog';
+import { PlanTierBadge } from './PlanTierBadge';
 
 export type QBankCatalogFilter = 'all' | 'free' | 'paid' | 'unlocked' | 'locked';
 
@@ -395,16 +395,13 @@ export const QBanksCatalogView: React.FC<QBanksCatalogViewProps> = ({
                         <span>Free</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-semibold whitespace-nowrap">
-                        <CreditCard className="w-3 h-3 shrink-0" />
-                        <span>Paid</span>
-                        {item.requiredPlan && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span>{getPlanLabel(item.requiredPlan)}</span>
-                          </>
-                        )}
-                      </span>
+                      <>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#E2E5EB] dark:border-[#2B3445] bg-[#F3F4F6] dark:bg-[#1C2330] text-slate-700 dark:text-slate-200 text-[11px] font-semibold whitespace-nowrap">
+                          <CreditCard className="w-3 h-3 shrink-0" />
+                          <span>Paid</span>
+                        </span>
+                        {item.requiredPlan && <PlanTierBadge plan={item.requiredPlan} />}
+                      </>
                     )}
 
                     {item.isLocked ? (

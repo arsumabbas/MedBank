@@ -18,7 +18,6 @@ import {
   Palette,
   Pencil,
   Plus,
-  Redo2,
   RotateCcw,
   SlidersHorizontal,
   Sun,
@@ -49,11 +48,9 @@ interface StudySettingsDrawerProps {
   onChangeFontSize: (sz: QuestionCardFontSize) => void;
   deckName: string;
   canUndo: boolean;
-  canRedo: boolean;
   hasActiveCard: boolean;
   isSpeaking: boolean;
   onUndo: () => void;
-  onRedo: () => void;
   onEditCard: () => void;
   onToggleCardInfo: () => void;
   onAddCard: () => void;
@@ -103,11 +100,9 @@ export const StudySettingsDrawer: React.FC<StudySettingsDrawerProps> = ({
   onChangeFontSize,
   deckName,
   canUndo,
-  canRedo,
   hasActiveCard,
   isSpeaking,
   onUndo,
-  onRedo,
   onEditCard,
   onToggleCardInfo,
   onAddCard,
@@ -594,74 +589,66 @@ export const StudySettingsDrawer: React.FC<StudySettingsDrawerProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Card Actions
                 </span>
-                <div className="grid grid-cols-3 gap-1.5 text-xs font-semibold">
-                  <button
-                    type="button"
-                    disabled={!canUndo}
-                    onClick={() => {
-                      onUndo();
-                      onClose();
-                    }}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
-                  >
-                    <Undo2 className="w-4 h-4" />
-                    <span>Undo</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!canRedo}
-                    onClick={() => {
-                      onRedo();
-                      onClose();
-                    }}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
-                  >
-                    <Redo2 className="w-4 h-4" />
-                    <span>Redo</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!hasActiveCard}
-                    onClick={() => {
-                      onClose();
-                      onEditCard();
-                    }}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
-                  >
-                    <Pencil className="w-4 h-4" />
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!hasActiveCard}
-                    onClick={() => {
-                      onClose();
-                      onToggleCardInfo();
-                    }}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
-                  >
-                    <Info className="w-4 h-4" />
-                    <span>Card Info</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onAddCard();
-                    }}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>New Card</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void toggleFullscreen()}
-                    className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
-                  >
-                    {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-                    <span>{isFullscreen ? 'Exit Full' : 'Fullscreen'}</span>
-                  </button>
+                <div className="space-y-1.5 text-xs font-semibold">
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <button
+                      type="button"
+                      disabled={!canUndo}
+                      onClick={() => {
+                        onUndo();
+                        onClose();
+                      }}
+                      className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
+                    >
+                      <Undo2 className="w-4 h-4" />
+                      <span>Undo</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!hasActiveCard}
+                      onClick={() => {
+                        onClose();
+                        onEditCard();
+                      }}
+                      className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
+                    >
+                      <Pencil className="w-4 h-4" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!hasActiveCard}
+                      onClick={() => {
+                        onClose();
+                        onToggleCardInfo();
+                      }}
+                      className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 cursor-pointer"
+                    >
+                      <Info className="w-4 h-4" />
+                      <span>Card Info</span>
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onAddCard();
+                      }}
+                      className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>New Card</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void toggleFullscreen()}
+                      className="h-11 rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                    >
+                      {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                      <span>{isFullscreen ? 'Exit Full' : 'Fullscreen'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {onToggleTheme && (
@@ -711,7 +698,7 @@ export const StudySettingsDrawer: React.FC<StudySettingsDrawerProps> = ({
 
                 <ToggleRow
                   label="Auto-Read Cards"
-                  desc="Automatically speak card text on flip"
+                  desc="Speak front only; wait for flip before answer"
                   checked={settings.autoReadAloud}
                   onToggle={() => update({ autoReadAloud: !settings.autoReadAloud })}
                   icon={<Volume2 className="w-4 h-4" />}

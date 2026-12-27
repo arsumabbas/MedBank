@@ -458,12 +458,21 @@ export function saveStudyAppearance(settings: StudyAppearanceSettings): void {
   }
 }
 
-export function speakFlashcardText(text: string, rate = 1.0): boolean {
+export function speakFlashcardText(
+  text: string,
+  rate = 1.0,
+  options?: { revealCloze?: boolean }
+): boolean {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
   try {
     window.speechSynthesis.cancel();
+    const revealCloze = Boolean(options?.revealCloze);
     const cleaned = text
-      .replace(/\{\{c\d+::([^:}]+)(?:::[^}]*)?\}\}/g, '$1')
+      .replace(/\{\{c\d+::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g, (_match, answer: string, hint?: string) => {
+        if (revealCloze) return answer;
+        const trimmedHint = (hint || '').trim();
+        return trimmedHint ? `blank, ${trimmedHint}` : 'blank';
+      })
       .replace(/<[^>]+>/g, ' ')
       .replace(/[*_`~#>]+/g, ' ')
       .replace(/\s+/g, ' ')

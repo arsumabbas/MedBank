@@ -58,6 +58,7 @@ import { authFetch } from '../lib/authClient';
 import { OwnerBillingPanel } from './OwnerBillingPanel';
 import { OwnerManualAdminPanel } from './OwnerManualAdminPanel';
 import { getPlanLabel } from '../lib/qbankCatalog';
+import { PlanTierBadge } from './PlanTierBadge';
 
 interface QBankVaultViewProps {
   authUser: AuthUser | null;
@@ -1735,23 +1736,24 @@ export const QBankVaultView: React.FC<QBankVaultViewProps> = ({
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between text-[11px] font-bold">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold">
                         <span className="text-[#1963b3] dark:text-blue-400">
                           USMLE {remote.step} • v{remote.version}
                         </span>
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] uppercase ${
-                            entitled
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          }`}
-                        >
-                          {entitled
-                            ? remote.requiredPlan
-                              ? `Included (${getPlanLabel(remote.requiredPlan)})`
-                              : 'Included'
-                            : `Locked (${getPlanLabel(remote.requiredPlan)})`}
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {remote.requiredPlan && (
+                            <PlanTierBadge plan={remote.requiredPlan} size="xs" />
+                          )}
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] uppercase ${
+                              entitled
+                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                            }`}
+                          >
+                            {entitled ? 'Included' : 'Locked'}
+                          </span>
+                        </div>
                       </div>
                       <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1">
                         {remote.name}
@@ -2282,8 +2284,12 @@ export const QBankVaultView: React.FC<QBankVaultViewProps> = ({
                         : 'border-slate-200 hover:border-slate-400'
                     }`}
                   >
-                    <div className="font-bold flex items-center justify-between">
-                      <span>{opt.title}</span>
+                    <div className="font-bold flex items-center justify-between gap-2">
+                      {opt.id === 'pro' || opt.id === 'king' ? (
+                        <PlanTierBadge plan={opt.id} label={opt.title} size="sm" />
+                      ) : (
+                        <span>{opt.title}</span>
+                      )}
                       {pushTargetPlan === opt.id && (
                         <span className="text-[10px] uppercase font-bold text-[#324991] dark:text-blue-300">
                           Selected

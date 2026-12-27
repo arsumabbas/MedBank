@@ -292,7 +292,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             <div
               role="menu"
               aria-label="Study resources menu"
-              className="pointer-events-auto mx-auto w-full max-w-lg sm:max-w-xl rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl backdrop-saturate-150 border border-slate-200 dark:border-slate-700/80 shadow-[0_-6px_28px_-4px_rgba(15,23,42,0.18)] dark:shadow-[0_-8px_32px_-4px_rgba(0,0,0,0.6)] p-3"
+              className="pointer-events-auto mx-auto w-full max-w-lg sm:max-w-xl rounded-xl bg-white dark:bg-[#131822] border border-[#DDE2EB] dark:border-[#232B38] shadow-lg p-3"
             >
               <div className="flex items-center justify-between px-2 pt-0.5 pb-2 mb-1.5 border-b border-slate-200/80 dark:border-slate-700/70">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -345,7 +345,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         {/* Fixed Edge-to-Edge 6-Icon Bottom Navigation Bar */}
         <nav
           aria-label="Primary bottom navigation"
-          className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md backdrop-saturate-150 border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-2px_12px_rgba(15,23,42,0.06)] dark:shadow-[0_-2px_16px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)]"
+          className="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-[#131822] border-t border-[#E2E5EB] dark:border-[#232B38] shadow-none pb-[env(safe-area-inset-bottom)]"
         >
           <div className="mx-auto w-full max-w-3xl grid grid-cols-6">
             {items.map((item) => {

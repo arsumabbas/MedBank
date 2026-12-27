@@ -45,6 +45,7 @@ import {
   formatSerialGrouping,
   readFileAsDataUrl,
 } from '../lib/manualBilling';
+import { PlanTierBadge } from './PlanTierBadge';
 
 export type SubscriptionSubTab = 'overview' | 'bank-transfer' | 'activate-serial';
 
@@ -994,7 +995,17 @@ export const ManualSubscriptionView: React.FC<ManualSubscriptionViewProps> = ({
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-base font-bold">{tier.name}</h2>
+                      {tier.name === 'Pro' || tier.name === 'King' ? (
+                        <h2 className="text-base font-bold flex items-center">
+                          <PlanTierBadge
+                            plan={tier.name.toLowerCase()}
+                            label={tier.name}
+                            size="sm"
+                          />
+                        </h2>
+                      ) : (
+                        <h2 className="text-base font-bold">{tier.name}</h2>
+                      )}
                       <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         {tier.tag}
                       </span>
@@ -1106,19 +1117,26 @@ export const ManualSubscriptionView: React.FC<ManualSubscriptionViewProps> = ({
                           )}
                         </div>
                       </div>
-                      <span
-                        className={`text-[11px] font-medium shrink-0 ${
-                          unlocked
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-slate-500 dark:text-slate-400'
-                        }`}
-                      >
-                        {unlocked
-                          ? 'Unlocked'
-                          : item.requiredPlan === 'king' || item.requiredPlan === 'premium'
-                          ? 'King Plan'
-                          : 'Pro Plan'}
-                      </span>
+                      {unlocked ? (
+                        <span className="text-[11px] font-medium shrink-0 text-emerald-700 dark:text-emerald-400">
+                          Unlocked
+                        </span>
+                      ) : (
+                        <PlanTierBadge
+                          plan={
+                            item.requiredPlan === 'king' || item.requiredPlan === 'premium'
+                              ? 'king'
+                              : 'pro'
+                          }
+                          label={
+                            item.requiredPlan === 'king' || item.requiredPlan === 'premium'
+                              ? 'King Plan'
+                              : 'Pro Plan'
+                          }
+                          size="xs"
+                          className="shrink-0"
+                        />
+                      )}
                     </div>
                   );
                 })}

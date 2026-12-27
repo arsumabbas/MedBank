@@ -2148,7 +2148,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="min-h-dvh flex items-center justify-center bg-gradient-to-b from-[#fbfbfb] to-[#d7ddeb] dark:bg-none dark:bg-slate-950 text-xs font-semibold text-slate-500">
+          <div className="min-h-dvh flex items-center justify-center bg-[#F3F4F6] dark:bg-[#0D1117] text-xs font-semibold text-slate-500">
             Loading authentication...
           </div>
         }
@@ -2172,15 +2172,15 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-gradient-to-b from-[#fbfbfb] to-[#d7ddeb] dark:bg-none dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-arial-greek">
+    <div className="flex h-dvh overflow-hidden bg-[#F3F4F6] dark:bg-[#0D1117] text-slate-900 dark:text-slate-100 font-arial-greek">
       {toastMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#324991] text-white px-4 sm:px-5 py-2.5 rounded-lg shadow-2xl text-xs font-bold border border-blue-300 animate-fade-in max-w-[92vw] text-center">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#1B4B7A] dark:bg-[#23578A] text-white px-4 sm:px-5 py-2.5 rounded-lg shadow-sm text-xs font-bold border border-[#143A60] dark:border-[#2B3D5B] animate-fade-in max-w-[92vw] text-center">
           {toastMessage}
         </div>
       )}
 
       {swUpdateApply && (
-        <div className="fixed bottom-24 right-4 z-50 flex items-center gap-3 rounded-xl bg-[#0b2240] text-white px-4 py-2.5 text-xs font-semibold shadow-2xl border border-blue-400/40 max-w-[92vw]">
+        <div className="fixed bottom-24 right-4 z-50 flex items-center gap-3 rounded-xl bg-[#131822] text-white px-4 py-2.5 text-xs font-semibold shadow-sm border border-[#232B38] max-w-[92vw]">
           <span>App update available</span>
           <button
             type="button"
