@@ -10,6 +10,7 @@ import {
   ClipboardList,
   Database,
   Edit3,
+  Gamepad2,
   Home,
   Layers,
   Menu,
@@ -19,7 +20,7 @@ import {
 } from 'lucide-react';
 import type { WorkspaceTabTarget } from './WorkspaceTabsBar';
 
-export type BottomMoreTarget = 'flashcards' | 'lectures' | 'books-notes' | 'nuggets';
+export type BottomMoreTarget = 'flashcards' | 'lectures' | 'books-notes' | 'nuggets' | 'drills';
 
 interface BottomNavBarProps {
   currentTab: string;
@@ -175,7 +176,8 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
     isFlashcardsScreen ||
     currentTab === 'lectures' ||
     currentTab === 'books-notes' ||
-    currentTab === 'nuggets';
+    currentTab === 'nuggets' ||
+    currentTab === 'drills';
 
   const items: Array<{
     id: WorkspaceTabTarget;
@@ -259,6 +261,14 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       icon: Sparkles,
       active: currentTab === 'nuggets',
       iconTone: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+    },
+    {
+      id: 'drills',
+      label: 'Drills',
+      subtitle: 'Interactive recall mini-games',
+      icon: Gamepad2,
+      active: currentTab === 'drills',
+      iconTone: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
     },
   ];
 

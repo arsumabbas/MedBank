@@ -165,7 +165,7 @@ export const QBanksCatalogView: React.FC<QBanksCatalogViewProps> = ({
           }}
           className={`flex-1 min-h-[40px] px-4 py-2 rounded-lg text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
             item.isActive
-              ? 'bg-emerald-600 hover:bg-emerald-700'
+              ? 'bg-[#0F7F5A] hover:bg-[#0C6B4B] dark:bg-[#128A62] dark:hover:bg-[#16A072]'
               : 'bg-[#324991] hover:bg-[#273a75]'
           }`}
         >

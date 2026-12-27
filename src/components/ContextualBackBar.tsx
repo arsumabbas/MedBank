@@ -217,6 +217,15 @@ export const ROUTE_META_MAP: Record<string, RouteMeta> = {
       { label: 'High-Yield Nuggets' },
     ],
   },
+  drills: {
+    label: 'Drills',
+    parentTab: 'menu',
+    breadcrumbs: [
+      { label: 'Overview', tab: 'dashboard' },
+      { label: 'Menu', tab: 'menu' },
+      { label: 'Drills' },
+    ],
+  },
 };
 
 interface ContextualBackBarProps {

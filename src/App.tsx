@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import { SAMPLE_QUESTIONS } from './data/sampleQuestions';
 import {
   AuthUser,
@@ -131,6 +131,11 @@ const NuggetsView = lazy(() =>
     default: m.NuggetsView,
   }))
 );
+const DrillsView = lazy(() =>
+  import('./components/DrillsView').then((m) => ({
+    default: m.DrillsView,
+  }))
+);
 import {
   applyAppTheme,
   getStoredAppTheme,
@@ -211,7 +216,8 @@ type AppTab =
   | 'menu'
   | 'lectures'
   | 'books-notes'
-  | 'nuggets';
+  | 'nuggets'
+  | 'drills';
 
 function parseRouteLocation(): {
   authMode: AuthPageMode | null;
@@ -324,6 +330,9 @@ function parseRouteLocation(): {
   }
   if (path === '/nuggets' || qs.get('view') === 'nuggets') {
     return { authMode: null, tab: 'nuggets', subTab: 'overview', nextPath: null };
+  }
+  if (path === '/drills' || qs.get('view') === 'drills') {
+    return { authMode: null, tab: 'drills', subTab: 'overview', nextPath: null };
   }
   return { authMode: null, tab: 'dashboard', subTab: 'overview', nextPath: null };
 }
@@ -1145,7 +1154,51 @@ export default function App() {
     lectures: '/lectures',
     'books-notes': '/books-notes',
     nuggets: '/nuggets',
+    drills: '/drills',
   };
+
+  const [activeDrillTitle, setActiveDrillTitle] = useState<string | null>(null);
+  const [drillsThemeSignal, setDrillsThemeSignal] = useState(0);
+  const [flashcardsMenuSignal, setFlashcardsMenuSignal] = useState(0);
+  const exitActiveDrillRef = useRef<(() => void) | null>(null);
+  const handleRegisterExitDrill = useCallback((fn: (() => void) | null) => {
+    exitActiveDrillRef.current = fn;
+  }, []);
+
+  const handleLoadQBankQuestionsForDrills = useCallback(
+    async (slug: string): Promise<ExamQuestion[]> => {
+      if (
+        activeQBankSlugRef.current &&
+        activeQBankSlugRef.current.toLowerCase() === slug.toLowerCase() &&
+        allQuestions.length > 0
+      ) {
+        return allQuestions;
+      }
+      const bytes = await loadLocalQBankBytes(slug, activeScopeRef.current);
+      if (!bytes) return [];
+      const bankMeta = localQBanks.find(
+        (b) => b.slug.toLowerCase() === slug.toLowerCase()
+      );
+      const parsed = await parseQBankSqliteBytes(bytes, slug, bankMeta?.name);
+      return parsed.questions;
+    },
+    [allQuestions, localQBanks]
+  );
+
+  useEffect(() => {
+    if (currentTab !== 'drills' && activeDrillTitle !== null) {
+      setActiveDrillTitle(null);
+    }
+  }, [currentTab, activeDrillTitle]);
+
+  const scrollWorkspaceToTop = useCallback(() => {
+    if (workspaceScrollRef.current) {
+      workspaceScrollRef.current.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   const navigateWorkspaceTab = (
     tab: AppTab,
@@ -1240,6 +1293,17 @@ export default function App() {
     contentRef: swipeContentRef,
     previewRef: swipePreviewRef,
     getPrevTarget: ({ fromLeftEdge }) => {
+      // Active drill game swipes back to the Drills listing (immediate parent)
+      if (currentTab === 'drills' && activeDrillTitle) {
+        return {
+          tab: 'drills',
+          label: 'Drills',
+          isBack: true,
+          onTrigger: () => {
+            exitActiveDrillRef.current?.();
+          },
+        };
+      }
       // Sub-views (pending-tests, reports, graphs) swipe right to go Back
       if (
         currentTab === 'pending-tests' ||
@@ -1270,6 +1334,9 @@ export default function App() {
       return null;
     },
     getNextTarget: () => {
+      if (currentTab === 'drills' && activeDrillTitle) {
+        return null;
+      }
       const pagerIdx = getUnifiedPagerIndex(currentTab);
       if (pagerIdx >= 0 && pagerIdx < ALL_SWIPE_ORDER.length - 1) {
         const target = ALL_SWIPE_ORDER[pagerIdx + 1];
@@ -2174,7 +2241,7 @@ export default function App() {
   return (
     <div className="flex h-dvh overflow-hidden bg-[#F3F4F6] dark:bg-[#0D1117] text-slate-900 dark:text-slate-100 font-arial-greek">
       {toastMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#1B4B7A] dark:bg-[#23578A] text-white px-4 sm:px-5 py-2.5 rounded-lg shadow-sm text-xs font-bold border border-[#143A60] dark:border-[#2B3D5B] animate-fade-in max-w-[92vw] text-center">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#324991] dark:bg-[#223266] text-white px-4 sm:px-5 py-2.5 rounded-lg shadow-sm text-xs font-bold border border-[#273a75] dark:border-[#2e4282] animate-fade-in max-w-[92vw] text-center">
           {toastMessage}
         </div>
       )}
@@ -2254,6 +2321,23 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenAuth={!authUser ? () => openAuthPage('login') : undefined}
           onBack={currentTab === 'create' ? handleGoBack : undefined}
+          titleOverride={
+            currentTab === 'drills' && activeDrillTitle
+              ? activeDrillTitle
+              : undefined
+          }
+          onOpenDrillsTheme={
+            currentTab === 'drills'
+              ? () => setDrillsThemeSignal((n) => n + 1)
+              : undefined
+          }
+          onOpenFlashcardsMenu={
+            currentTab === 'flashcards' ||
+            currentTab === 'flashcards-my-decks' ||
+            currentTab === 'flashcards-ready-decks'
+              ? () => setFlashcardsMenuSignal((n) => n + 1)
+              : undefined
+          }
           backLabel={
             currentTab === 'create'
               ? ROUTE_META_MAP[
@@ -2268,7 +2352,9 @@ export default function App() {
         <main
           ref={swipeContentRef}
           className={`flex-1 p-3 sm:p-5 space-y-5 ${
-            currentTab !== 'create'
+            currentTab === 'drills' && activeDrillTitle
+              ? 'pb-6'
+              : currentTab !== 'create'
               ? 'pb-[calc(4.75rem+env(safe-area-inset-bottom))]'
               : 'pb-8'
           }`}
@@ -2276,7 +2362,8 @@ export default function App() {
           {currentTab !== 'create' &&
             currentTab !== 'flashcards' &&
             currentTab !== 'flashcards-my-decks' &&
-            currentTab !== 'flashcards-ready-decks' && (
+            currentTab !== 'flashcards-ready-decks' &&
+            currentTab !== 'drills' && (
               <ContextualBackBar
                 currentTab={currentTab}
                 previousTab={tabHistory.length > 0 ? tabHistory[tabHistory.length - 1] : null}
@@ -2441,6 +2528,7 @@ export default function App() {
                 isDark={isDark}
                 onToggleTheme={handleToggleTheme}
                 onNotify={showToast}
+                openSettingsSignal={flashcardsMenuSignal}
               />
             )}
 
@@ -2668,10 +2756,28 @@ export default function App() {
             {currentTab === 'books-notes' && <BooksNotesView onNotify={showToast} />}
 
             {currentTab === 'nuggets' && <NuggetsView onNotify={showToast} />}
+
+            {currentTab === 'drills' && (
+              <DrillsView
+                onNotify={showToast}
+                onActiveDrillChange={setActiveDrillTitle}
+                onScrollToTop={scrollWorkspaceToTop}
+                onRegisterExitDrill={handleRegisterExitDrill}
+                availableQbanks={localQBanks.map((b) => ({
+                  slug: b.slug,
+                  name: b.name,
+                  questionCount: b.questionCount,
+                }))}
+                activeQBankSlug={activeQBankSlug}
+                activeQBankQuestions={allQuestions}
+                onLoadQBankQuestions={handleLoadQBankQuestionsForDrills}
+                openAppearanceSignal={drillsThemeSignal}
+              />
+            )}
           </Suspense>
         </main>
 
-        {currentTab !== 'create' && (
+        {currentTab !== 'create' && !(currentTab === 'drills' && activeDrillTitle) && (
           <BottomNavBar
             currentTab={currentTab}
             pendingCount={pendingSessions.length}

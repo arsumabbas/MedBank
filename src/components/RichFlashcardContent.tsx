@@ -63,7 +63,7 @@ function renderInline(
           parts.push(
             <span
               key={`${keyPrefix}-c-${idx++}`}
-              className="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-sm bg-[#324991]/12 dark:bg-blue-400/20 text-[#324991] dark:text-blue-300 font-bold border border-[#324991]/25 dark:border-blue-400/30"
+              className="inline-flex items-center px-2 py-0.5 mx-0.5 rounded-none bg-sky-100/90 dark:bg-sky-900/45 text-[#324991] dark:text-sky-200 font-bold border-0 border-b-2 border-[#324991] dark:border-sky-400"
             >
               [{hint ? hint : '…'}]
             </span>
@@ -72,7 +72,7 @@ function renderInline(
           parts.push(
             <span
               key={`${keyPrefix}-c-${idx++}`}
-              className="inline-flex items-center px-2 py-0.5 mx-0.5 rounded-sm bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-bold border border-emerald-300 dark:border-emerald-700"
+              className="inline-flex items-center px-2 py-0.5 mx-0.5 rounded-none bg-sky-100/90 dark:bg-sky-900/45 text-[#1e3168] dark:text-sky-100 font-bold border-0 border-b-2 border-[#324991] dark:border-sky-400"
             >
               {answer}
             </span>

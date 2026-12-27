@@ -11,6 +11,7 @@ import {
   ClipboardList,
   Database,
   Edit3,
+  Gamepad2,
   Home,
   Layers,
   Search,
@@ -194,6 +195,7 @@ function renderScreenSkeleton(tab: string, label: string, isBack: boolean) {
               { label: 'Video Lectures', sub: 'BNB, Kaplan & Ninja Nerd', Icon: Video, tone: 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300' },
               { label: 'Books & Notes', sub: 'PDFs & clinical notes', Icon: BookOpen, tone: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' },
               { label: 'Nuggets', sub: 'Topic-wise pearls', Icon: Sparkles, tone: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' },
+              { label: 'Drills', sub: 'Interactive recall mini-games', Icon: Gamepad2, tone: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
             ].map(({ label, sub, Icon, tone }) => (
               <div key={label} className="px-4 py-4 sm:px-5 sm:py-5 flex items-center gap-4">
                 <span className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${tone}`}>
@@ -299,6 +301,25 @@ function renderScreenSkeleton(tab: string, label: string, isBack: boolean) {
                 <BarLine className="h-4 w-5/6" />
                 <BarLine className="h-3 w-full" />
                 <div className="h-8 rounded-sm bg-amber-50 dark:bg-amber-950/35 border border-amber-200/70 dark:border-amber-900/50" />
+              </CardShell>
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'drills':
+      return (
+        <div className="max-w-5xl mx-auto space-y-4">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#324991] dark:text-blue-300">
+            <Gamepad2 className="w-4 h-4" />
+            <span>Drills</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <CardShell key={i} className="space-y-3 p-5">
+                <BarLine className="h-9 w-9 rounded-lg" />
+                <BarLine className="h-4 w-32" />
+                <BarLine className="h-3 w-full" />
               </CardShell>
             ))}
           </div>

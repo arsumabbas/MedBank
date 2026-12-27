@@ -81,6 +81,7 @@ export interface StudyAppearanceSettings {
   autoReadAloud: boolean;
   speechRate: number; // 0.8 to 1.5
   showKeyboardHints: boolean;
+  showReviewFeedback: boolean;
 }
 
 export const STUDY_APPEARANCE_STORAGE_KEY = 'coursology_study_appearance_v1';
@@ -107,6 +108,7 @@ export const DEFAULT_STUDY_APPEARANCE: StudyAppearanceSettings = {
   autoReadAloud: false,
   speechRate: 1.0,
   showKeyboardHints: true,
+  showReviewFeedback: true,
 };
 
 export const STUDY_THEMES: StudyThemeDef[] = [
@@ -278,7 +280,7 @@ export const STUDY_THEMES: StudyThemeDef[] = [
 export const STUDY_FONTS: StudyFontDef[] = [
   {
     id: 'arial-greek',
-    label: 'Arial Greek (Default)',
+    label: 'Prometric (Default)',
     category: 'Sans',
     cssFamily: '"Arial Greek", Arial, Helvetica, sans-serif',
   },
@@ -443,6 +445,10 @@ export function loadStoredStudyAppearance(): StudyAppearanceSettings {
         typeof parsed.speechRate === 'number'
           ? Math.max(0.75, Math.min(1.75, parsed.speechRate))
           : 1.0,
+      showReviewFeedback:
+        typeof parsed.showReviewFeedback === 'boolean'
+          ? parsed.showReviewFeedback
+          : true,
     };
   } catch {
     return DEFAULT_STUDY_APPEARANCE;

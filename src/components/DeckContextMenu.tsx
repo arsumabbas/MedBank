@@ -132,34 +132,29 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
   const displayName = target.fullPath.replace(/::/g, ' › ');
 
   const menuItemClass =
-    'w-full flex items-center gap-3 px-4 py-2.5 text-left text-[14px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/80 active:bg-slate-200/70 dark:active:bg-slate-800 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+    'w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/8 active:bg-slate-200/70 dark:active:bg-white/12 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
 
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center sm:p-4 bg-black/55 backdrop-blur-[2px] font-arial-greek antialiased"
+      className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center px-3 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-4 sm:p-4 bg-black/35 backdrop-blur-[1px] font-arial-greek antialiased"
       role="dialog"
       aria-modal="true"
       aria-label={`Options for ${target.label}`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[380px] max-h-[88dvh] flex flex-col rounded-t-xl sm:rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden"
+        className="mx-auto w-full max-w-[340px] sm:max-w-[380px] max-h-[75dvh] flex flex-col rounded-xl border border-[#DDE2EB] dark:border-[#232B38] bg-white dark:bg-[#131822] text-slate-900 dark:text-slate-100 shadow-lg overflow-hidden p-2.5"
       >
-        {/* Mobile grab handle */}
-        <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
-          <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
-        </div>
-
         {/* Header */}
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 shrink-0">
+        <div className="px-2 pt-0.5 pb-2.5 mb-1 border-b border-[#EAEFF5] dark:border-[#202836] flex items-start justify-between gap-2.5 shrink-0">
           <div className="min-w-0">
-            <h3 className="text-[15.5px] font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
+            <h3 className="text-[14px] font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
               {target.label}
             </h3>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11.5px] font-mono-tabular text-slate-500 dark:text-slate-400">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono-tabular text-slate-500 dark:text-slate-400">
               {target.fullPath.includes('::') && (
-                <span className="truncate max-w-[230px] font-sans">{displayName}</span>
+                <span className="truncate max-w-[200px] font-sans">{displayName}</span>
               )}
               <span>{counts.totalCount.toLocaleString()} cards</span>
               <span className="text-sky-600 dark:text-sky-400">{counts.newCount} new</span>
@@ -171,16 +166,16 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="p-1.5 -mr-1 rounded-sm text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            className="p-1 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Menu Items */}
-        <div className="overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="overflow-y-auto divide-y divide-[#EAEFF5] dark:divide-[#202836]">
           {/* Primary Create & Study Actions */}
-          <div className="py-1.5">
+          <div className="py-1 space-y-0.5">
             <button
               type="button"
               onClick={() => {
@@ -224,7 +219,7 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
           </div>
 
           {/* Anki Deck Settings & Note Management */}
-          <div className="py-1.5">
+          <div className="py-1 space-y-0.5">
             <button
               type="button"
               onClick={() => {
@@ -281,7 +276,7 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
           </div>
 
           {/* Stats & Export */}
-          <div className="py-1.5">
+          <div className="py-1 space-y-0.5">
             <button
               type="button"
               onClick={() => {
@@ -336,7 +331,7 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
           </div>
 
           {/* Destructive Maintenance Actions */}
-          <div className="py-1.5">
+          <div className="py-1 space-y-0.5">
             {confirmAction === 'reset' ? (
               <div className="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/30 flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-amber-800 dark:text-amber-300">
@@ -406,7 +401,7 @@ export const DeckContextMenu: React.FC<DeckContextMenuProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmAction('delete')}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-[14px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4.5 h-4.5 shrink-0" />
                   <span className="flex-1">Delete Deck</span>

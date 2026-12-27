@@ -101,9 +101,9 @@ export const CoursologySidebar: React.FC<CoursologySidebarProps> = ({
   };
 
   return (
-    <aside className="w-68 sm:w-72 h-full flex flex-col justify-between bg-[#324991] text-white font-arial-greek select-none shadow-2xl overflow-y-auto scrollbar-none z-50">
+    <aside className="w-68 sm:w-72 h-full flex flex-col justify-between bg-[#324991] dark:bg-[#223266] border-r border-[#273a75] dark:border-[#2e4282] text-white font-arial-greek select-none shadow-2xl overflow-y-auto scrollbar-none z-50">
       {/* 1. UWORLD-STYLE TOP BRAND SWIRL & ACTIVE TRACK */}
-      <div className="px-4 pt-5 pb-4 border-b border-white/15 bg-[#324991]">
+      <div className="px-4 pt-5 pb-4 border-b border-white/15 bg-[#324991] dark:bg-[#223266]">
         <div className="flex items-start justify-between">
           <div className="w-8 shrink-0" />
 
@@ -119,16 +119,16 @@ export const CoursologySidebar: React.FC<CoursologySidebarProps> = ({
               <circle cx="40" cy="40" r="34" fill="white" />
               <path
                 d="M17 44C23 26 42 15 62 24C50 22 36 28 29 42C24 52 27 62 34 67C21 64 13 54 17 44Z"
-                fill="#324991"
+                className="fill-[#324991] dark:fill-[#223266]"
               />
               <path
                 d="M27 49C31 35 45 27 62 32C51 32 40 37 35 47C32 54 35 62 41 67C32 65 25 58 27 49Z"
-                fill="#324991"
+                className="fill-[#324991] dark:fill-[#223266]"
                 opacity="0.92"
               />
               <path
                 d="M38 52C41 42 50 37 63 40C54 41 46 45 43 52C41 57 44 62 49 66C42 64 36 59 38 52Z"
-                fill="#324991"
+                className="fill-[#324991] dark:fill-[#223266]"
                 opacity="0.85"
               />
             </svg>
@@ -150,7 +150,7 @@ export const CoursologySidebar: React.FC<CoursologySidebarProps> = ({
                   onClick={() => onChangeStep(step)}
                   className={`px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     selectedStep === step
-                      ? 'bg-white text-[#324991]'
+                      ? 'bg-white text-[#324991] dark:text-[#223266]'
                       : 'text-white/85 hover:bg-white/15'
                   }`}
                 >
@@ -594,7 +594,7 @@ export const CoursologySidebar: React.FC<CoursologySidebarProps> = ({
         onClick={() => {
           if (onOpenAuth) onOpenAuth();
         }}
-        className="w-full bg-[#263875] hover:bg-[#1f2f63] px-4 py-3.5 text-left border-t border-white/15 cursor-pointer transition-colors flex items-center gap-2.5"
+        className="w-full bg-[#273a75] hover:bg-[#1f2f61] dark:bg-[#1a2750] dark:hover:bg-[#141e3e] px-4 py-3.5 text-left border-t border-white/15 cursor-pointer transition-colors flex items-center gap-2.5"
       >
         <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold shrink-0">
           {(authUser?.name?.[0] || authUser?.email?.[0] || 'G').toUpperCase()}

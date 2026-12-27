@@ -364,16 +364,16 @@
   --sf-subtle: #F7F8FA;
   --sf-subtle-hover: #EEF3F9;
   --sf-input-bg: #FFFFFF;
-  --sf-focus-ring: #234B82;
+  --sf-focus-ring: #324991;
   --sf-active-bg: #EEF3F9;
   --sf-active-border: #D2DDEA;
-  --sf-active-text: #234B82;
-  --sf-topbar-bg: #1B4B7A;
-  --sf-topbar-border: #143A60;
-  --sf-primary: #1B4B7A;
-  --sf-primary-hover: #153D65;
-  --sf-secondary: #234B82;
-  --sf-secondary-hover: #1B3B68;
+  --sf-active-text: #324991;
+  --sf-topbar-bg: #324991;
+  --sf-topbar-border: #273a75;
+  --sf-primary: #324991;
+  --sf-primary-hover: #273a75;
+  --sf-secondary: #324991;
+  --sf-secondary-hover: #273a75;
   --sf-chip-bg: #F3F4F6;
   --sf-chip-border: #E2E5EB;
 
@@ -403,12 +403,12 @@
   --sf-active-bg: #1A263A;
   --sf-active-border: #2B3D5B;
   --sf-active-text: #AFC9ED;
-  --sf-topbar-bg: #133252;
-  --sf-topbar-border: #0D233A;
-  --sf-primary: #23578A;
-  --sf-primary-hover: #2B66A1;
-  --sf-secondary: #3363A6;
-  --sf-secondary-hover: #3E72BA;
+  --sf-topbar-bg: #223266;
+  --sf-topbar-border: #2e4282;
+  --sf-primary: #223266;
+  --sf-primary-hover: #2b3f7d;
+  --sf-secondary: #223266;
+  --sf-secondary-hover: #2b3f7d;
   --sf-chip-bg: #1C2330;
   --sf-chip-border: #2B3445;
 
@@ -476,36 +476,35 @@ body {
   border-color: var(--sf-divider);
 }
 
-/* Focused top bars & primary accent buttons (#1B4B7A / #133252 dark, #23578A dark btn) */
+/* Focused top bars & primary accent buttons unified to TopBar/Sidebar shade */
 :root:not([data-palette-override="true"]):not(.dark) header[class~="bg-[#324991]"],
+:root:not([data-palette-override="true"]):not(.dark) header[class~="bg-[#1B4B7A]"],
 :root:not([data-palette-override="true"]):not(.dark) aside[class~="bg-[#324991]"] {
   background-color: var(--sf-topbar-bg);
   border-color: var(--sf-topbar-border);
 }
 
 :root:not([data-palette-override="true"]).dark header[class~="dark:bg-[#213163]"],
+:root:not([data-palette-override="true"]).dark header[class~="dark:bg-[#223266]"],
+:root:not([data-palette-override="true"]).dark header[class~="dark:bg-[#133252]"],
 :root:not([data-palette-override="true"]).dark aside[class~="bg-[#324991]"] {
   background-color: var(--sf-topbar-bg);
   border-color: var(--sf-topbar-border);
 }
 
-:root:not([data-palette-override="true"]):not(.dark) button[class~="bg-[#324991]"],
-:root:not([data-palette-override="true"]):not(.dark) button[class~="bg-[#1963b3]"] {
+:root:not([data-palette-override="true"]) button[class~="bg-[#324991]"],
+:root:not([data-palette-override="true"]) button[class~="bg-[#1963b3]"],
+:root:not([data-palette-override="true"]) button[class~="bg-[#1b4e89]"],
+:root:not([data-palette-override="true"]) button[class~="bg-[#1B4B7A]"],
+:root:not([data-palette-override="true"]) button[class~="bg-[#234B82]"] {
   background-color: var(--sf-primary);
 }
 
-:root:not([data-palette-override="true"]):not(.dark) button[class~="bg-[#324991]"]:hover,
-:root:not([data-palette-override="true"]):not(.dark) button[class~="bg-[#1963b3]"]:hover {
-  background-color: var(--sf-primary-hover);
-}
-
-:root:not([data-palette-override="true"]).dark button[class~="bg-[#324991]"],
-:root:not([data-palette-override="true"]).dark button[class~="bg-[#1963b3]"] {
-  background-color: var(--sf-primary);
-}
-
-:root:not([data-palette-override="true"]).dark button[class~="bg-[#324991]"]:hover,
-:root:not([data-palette-override="true"]).dark button[class~="bg-[#1963b3]"]:hover {
+:root:not([data-palette-override="true"]) button[class~="bg-[#324991]"]:hover,
+:root:not([data-palette-override="true"]) button[class~="bg-[#1963b3]"]:hover,
+:root:not([data-palette-override="true"]) button[class~="bg-[#1b4e89]"]:hover,
+:root:not([data-palette-override="true"]) button[class~="bg-[#1B4B7A]"]:hover,
+:root:not([data-palette-override="true"]) button[class~="bg-[#234B82]"]:hover {
   background-color: var(--sf-primary-hover);
 }
 
@@ -781,11 +780,151 @@ body {
   backface-visibility: hidden;
 }
 
+@keyframes reviewFeedbackPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.72);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.92);
+  }
+}
+
+@keyframes reviewFeedbackRing {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  45% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes reviewFeedbackCheck {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.review-feedback-badge {
+  animation: reviewFeedbackPop 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.review-feedback-ring {
+  animation: reviewFeedbackRing 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.review-feedback-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: reviewFeedbackCheck 320ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .swipe-enter-from-right,
-  .swipe-enter-from-left {
+  .swipe-enter-from-left,
+  .review-feedback-badge,
+  .review-feedback-ring,
+  .review-feedback-check-path,
+  .drill-bubble-float-a,
+  .drill-bubble-float-b,
+  .drill-bubble-pop,
+  .drill-shake {
     animation: none !important;
   }
+  .review-feedback-check-path {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@keyframes drillBubbleFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes drillBubbleFloatB {
+  0%, 100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes drillBubblePop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+@keyframes drillShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  45% {
+    transform: translate3d(6px, 0, 0);
+  }
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  90% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+.drill-bubble-float-a {
+  animation: drillBubbleFloatA 4.2s ease-in-out infinite;
+}
+
+.drill-bubble-float-b {
+  animation: drillBubbleFloatB 4.8s ease-in-out infinite;
+}
+
+.drill-bubble-pop {
+  animation: drillBubblePop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.drill-shake {
+  animation: drillShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 /* =========================================================================
@@ -859,5 +998,376 @@ body {
 .study-screen-root[data-study-custom-theme="true"] .study-hint-bar {
   color: var(--study-muted) !important;
 }
+
+/* =========================================================================
+   Drills: Themes, Typography, Kerning & Accessibility
+   ========================================================================= */
+
+.drill-font-pixel-preview {
+  font-family: 'Silkscreen', 'IBM Plex Mono', monospace;
+}
+
+.drill-font-sample-inter {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.drill-font-sample-arial-greek {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+.drill-font-sample-roboto {
+  font-family: 'Roboto', system-ui, sans-serif;
+}
+.drill-font-sample-blackberry {
+  font-family: 'BBAlpha Sans', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+.drill-font-sample-apple-ui {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+.drill-font-sample-dyslexia {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  letter-spacing: 0.015em;
+}
+.drill-font-sample-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.drills-theme-root,
+.drills-theme-root .drill-surface {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Text Size Scale (larger, comfortable reading baseline) */
+.drills-theme-root[data-font-size="sm"] {
+  --drill-text-scale: 1;
+}
+.drills-theme-root[data-font-size="md"] {
+  --drill-text-scale: 1.12;
+}
+.drills-theme-root[data-font-size="lg"] {
+  --drill-text-scale: 1.24;
+}
+.drills-theme-root[data-font-size="xl"] {
+  --drill-text-scale: 1.38;
+}
+
+/* Line Spacing */
+.drills-theme-root[data-line-spacing="tight"] {
+  --drill-leading: 1.32;
+}
+.drills-theme-root[data-line-spacing="normal"] {
+  --drill-leading: 1.48;
+}
+.drills-theme-root[data-line-spacing="relaxed"] {
+  --drill-leading: 1.64;
+}
+.drills-theme-root[data-line-spacing="loose"] {
+  --drill-leading: 1.84;
+}
+
+/* Kerning / Letter Spacing */
+.drills-theme-root[data-letter-spacing="tight"] {
+  --drill-tracking: -0.02em;
+}
+.drills-theme-root[data-letter-spacing="normal"] {
+  --drill-tracking: 0em;
+}
+.drills-theme-root[data-letter-spacing="wide"] {
+  --drill-tracking: 0.028em;
+}
+.drills-theme-root[data-letter-spacing="wider"] {
+  --drill-tracking: 0.055em;
+}
+
+/* Font Weight */
+.drills-theme-root[data-font-weight="normal"] {
+  --drill-weight: 400;
+}
+.drills-theme-root[data-font-weight="medium"] {
+  --drill-weight: 500;
+}
+.drills-theme-root[data-font-weight="semibold"] {
+  --drill-weight: 700;
+}
+
+.drills-theme-root .drill-readable-text {
+  font-size: clamp(
+    calc(1.02rem * var(--drill-text-scale, 1.24)),
+    calc(0.95rem + 0.6vw * var(--drill-text-scale, 1.24)),
+    calc(1.42rem * var(--drill-text-scale, 1.24))
+  );
+  line-height: var(--drill-leading, 1.64);
+  letter-spacing: var(--drill-tracking, 0em);
+  font-weight: var(--drill-weight, 500);
+}
+
+.drills-theme-root .drill-option-text {
+  font-size: calc(0.98rem * min(var(--drill-text-scale, 1.24), 1.26));
+  letter-spacing: var(--drill-tracking, 0em);
+  line-height: 1.4;
+}
+
+/* Explicit Font Family Overrides */
+.drills-theme-root[data-font-style="inter"],
+.drills-theme-root[data-font-style="inter"] .drill-surface {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.drills-theme-root[data-font-style="arial-greek"],
+.drills-theme-root[data-font-style="arial-greek"] .drill-surface {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+.drills-theme-root[data-font-style="roboto"],
+.drills-theme-root[data-font-style="roboto"] .drill-surface {
+  font-family: 'Roboto', system-ui, sans-serif;
+}
+.drills-theme-root[data-font-style="blackberry"],
+.drills-theme-root[data-font-style="blackberry"] .drill-surface {
+  font-family: 'BBAlpha Sans', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+.drills-theme-root[data-font-style="apple-ui"],
+.drills-theme-root[data-font-style="apple-ui"] .drill-surface {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+}
+.drills-theme-root[data-font-style="mono"],
+.drills-theme-root[data-font-style="mono"] .drill-surface {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+.drills-theme-root[data-font-style="dyslexia"],
+.drills-theme-root[data-font-style="dyslexia"] .drill-surface {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* Reduced motion accessibility */
+.drills-theme-root[data-reduce-motion="true"] .drill-bubble-pop,
+.drills-theme-root[data-reduce-motion="true"] .drill-shake {
+  animation: none !important;
+}
+
+/* Large touch targets */
+.drills-theme-root[data-large-targets="true"] button {
+  min-height: 48px;
+}
+
+/* High contrast border boost */
+.drills-theme-root[data-high-contrast="true"] .drill-surface,
+.drills-theme-root[data-high-contrast="true"] .drill-inner-panel,
+.drills-theme-root[data-high-contrast="true"] button {
+  border-width: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Adaptive Theme Swatch Previews (matches app Light / Dark mode)
+   ------------------------------------------------------------------------- */
+.drill-swatch-preview {
+  background-color: var(--sw-bg);
+}
+.drill-swatch-label {
+  color: var(--sw-text);
+}
+.drill-swatch-dot {
+  background-color: var(--sw-accent);
+}
+.dark .drill-swatch-preview {
+  background-color: var(--sw-dark-bg);
+}
+.dark .drill-swatch-label {
+  color: var(--sw-dark-text);
+}
+.dark .drill-swatch-dot {
+  background-color: var(--sw-dark-accent);
+}
+
+/* -------------------------------------------------------------------------
+   THEME: BlackBerry (Light: BB Enterprise Daylight | Dark: Steel Obsidian)
+   ------------------------------------------------------------------------- */
+.drills-theme-root[data-drill-theme="blackberry"][data-font-style="theme"],
+.drills-theme-root[data-drill-theme="blackberry"][data-font-style="theme"] .drill-surface {
+  font-family: 'BBAlpha Sans', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+.drills-theme-root[data-drill-theme="blackberry"][data-font-style="theme"][data-letter-spacing="normal"] {
+  --drill-tracking: -0.008em;
+}
+.drills-theme-root[data-drill-theme="blackberry"] {
+  --dt-surface: #f8fafc;
+  --dt-inner: #eef2f7;
+  --dt-border: #cbd5e1;
+  --dt-text: #0f172a;
+  --dt-muted: #475569;
+  --dt-accent: #1e4e8c;
+  --dt-accent-text: #ffffff;
+}
+.dark .drills-theme-root[data-drill-theme="blackberry"] {
+  --dt-surface: #151b24;
+  --dt-inner: #1d2532;
+  --dt-border: #2f3b4f;
+  --dt-text: #f1f5f9;
+  --dt-muted: #9eb0c7;
+  --dt-accent: #5aa2ec;
+  --dt-accent-text: #0a1420;
+}
+
+/* -------------------------------------------------------------------------
+   THEME: Warm Amber (Light: Sunlit Ivory | Dark: Espresso Amber)
+   ------------------------------------------------------------------------- */
+.drills-theme-root[data-drill-theme="blackberry-amber"][data-font-style="theme"],
+.drills-theme-root[data-drill-theme="blackberry-amber"][data-font-style="theme"] .drill-surface {
+  font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+}
+.drills-theme-root[data-drill-theme="blackberry-amber"] {
+  --dt-surface: #fffdf7;
+  --dt-inner: #fbf3e0;
+  --dt-border: #e5cfa3;
+  --dt-text: #2e200c;
+  --dt-muted: #6e5327;
+  --dt-accent: #a66314;
+  --dt-accent-text: #fffcf5;
+}
+.dark .drills-theme-root[data-drill-theme="blackberry-amber"] {
+  --dt-surface: #1b160f;
+  --dt-inner: #251e15;
+  --dt-border: #4a3a23;
+  --dt-text: #fae8c8;
+  --dt-muted: #c8ab7d;
+  --dt-accent: #e6a949;
+  --dt-accent-text: #1c1305;
+}
+
+/* -------------------------------------------------------------------------
+   THEME: Sage LCD (Light: Soft Retro Cream-Sage | Dark: Pine Slate)
+   ------------------------------------------------------------------------- */
+.drills-theme-root[data-drill-theme="pixel"][data-font-style="theme"],
+.drills-theme-root[data-drill-theme="pixel"][data-font-style="theme"] .drill-surface {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+.drills-theme-root[data-drill-theme="pixel"][data-font-style="theme"] h3,
+.drills-theme-root[data-drill-theme="pixel"][data-font-style="theme"] h4,
+.drills-theme-root[data-drill-theme="pixel"][data-font-style="theme"] .drill-accent-btn {
+  font-family: 'Silkscreen', 'IBM Plex Mono', monospace;
+  letter-spacing: -0.02em;
+}
+.drills-theme-root[data-drill-theme="pixel"] {
+  --dt-surface: #f2f6ea;
+  --dt-inner: #e6edda;
+  --dt-border: #9cb089;
+  --dt-text: #172b19;
+  --dt-muted: #415d43;
+  --dt-accent: #2d5930;
+  --dt-accent-text: #f4f8ed;
+}
+.dark .drills-theme-root[data-drill-theme="pixel"] {
+  --dt-surface: #141b15;
+  --dt-inner: #1c261e;
+  --dt-border: #334a36;
+  --dt-text: #e3f0d9;
+  --dt-muted: #98b58f;
+  --dt-accent: #6bae68;
+  --dt-accent-text: #0c170d;
+}
+.drills-theme-root[data-drill-theme="pixel"] .drill-surface,
+.drills-theme-root[data-drill-theme="pixel"] .drill-inner-panel,
+.drills-theme-root[data-drill-theme="pixel"] button {
+  border-radius: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   THEME: Warm Paper (Light: Editorial Book Cream | Dark: Warm Sepia Night)
+   ------------------------------------------------------------------------- */
+.drills-theme-root[data-drill-theme="paper"][data-font-style="theme"],
+.drills-theme-root[data-drill-theme="paper"][data-font-style="theme"] .drill-surface {
+  font-family: 'Atkinson Hyperlegible', Georgia, serif;
+}
+.drills-theme-root[data-drill-theme="paper"] {
+  --dt-surface: #fcf9f2;
+  --dt-inner: #f3ece0;
+  --dt-border: #ddd2bf;
+  --dt-text: #231c16;
+  --dt-muted: #6b5b4e;
+  --dt-accent: #7a4e2d;
+  --dt-accent-text: #fffcf7;
+}
+.dark .drills-theme-root[data-drill-theme="paper"] {
+  --dt-surface: #1a1714;
+  --dt-inner: #241f1b;
+  --dt-border: #3d352e;
+  --dt-text: #f2eadf;
+  --dt-muted: #b5a696;
+  --dt-accent: #c9956c;
+  --dt-accent-text: #1c140e;
+}
+
+/* -------------------------------------------------------------------------
+   THEME: High Contrast (Light: Pure White + Ink | Dark: Pure Black + Gold)
+   ------------------------------------------------------------------------- */
+.drills-theme-root[data-drill-theme="high-contrast"][data-font-style="theme"],
+.drills-theme-root[data-drill-theme="high-contrast"][data-font-style="theme"] .drill-surface {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+.drills-theme-root[data-drill-theme="high-contrast"] {
+  --dt-surface: #ffffff;
+  --dt-inner: #f4f4f5;
+  --dt-border: #18181b;
+  --dt-text: #000000;
+  --dt-muted: #27272a;
+  --dt-accent: #003b99;
+  --dt-accent-text: #ffffff;
+}
+.dark .drills-theme-root[data-drill-theme="high-contrast"] {
+  --dt-surface: #09090b;
+  --dt-inner: #18181b;
+  --dt-border: #facc15;
+  --dt-text: #ffffff;
+  --dt-muted: #e4e4e7;
+  --dt-accent: #facc15;
+  --dt-accent-text: #000000;
+}
+.drills-theme-root[data-drill-theme="high-contrast"] .drill-surface,
+.drills-theme-root[data-drill-theme="high-contrast"] .drill-inner-panel {
+  border-width: 2px !important;
+}
+
+/* Shared non-modern theme surface overrides (clean high-contrast legibility) */
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-surface {
+  background-color: var(--dt-surface) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-inner-panel {
+  background-color: var(--dt-inner) !important;
+  border-color: var(--dt-border) !important;
+  color: var(--dt-text) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-surface h3,
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-surface h4,
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-inner-panel p,
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-surface > div > p,
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-readable-text,
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-choice-btn {
+  color: var(--dt-text) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-choice-btn {
+  background-color: var(--dt-inner) !important;
+  border-color: var(--dt-border) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-choice-btn:hover:not(:disabled) {
+  border-color: var(--dt-accent) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-muted {
+  color: var(--dt-muted) !important;
+}
+
+.drills-theme-root:not([data-drill-theme="modern"]) .drill-accent-btn {
+  background-color: var(--dt-accent) !important;
+  color: var(--dt-accent-text) !important;
+  border-color: var(--dt-accent) !important;
+}
+
+
 
 

@@ -287,7 +287,7 @@ export const DashboardLandingView: React.FC<DashboardLandingViewProps> = ({
               }
               className={`w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-sm text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
                 resumableTarget
-                  ? 'bg-[#7cb342] hover:bg-[#6da038] text-white'
+                  ? 'bg-[#0F7F5A] hover:bg-[#0C6B4B] dark:bg-[#128A62] dark:hover:bg-[#16A072] text-white'
                   : 'bg-white/15 hover:bg-white/25 text-white border border-white/25'
               }`}
             >
@@ -598,9 +598,9 @@ export const DashboardLandingView: React.FC<DashboardLandingViewProps> = ({
                       <button
                         type="button"
                         onClick={() => void onActivateBank(item)}
-                        className={`shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                        className={`shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                           item.isActive
-                            ? 'bg-[#7cb342] hover:bg-[#6da038]'
+                            ? 'bg-[#0F7F5A] hover:bg-[#0C6B4B] dark:bg-[#128A62] dark:hover:bg-[#16A072]'
                             : 'bg-[#324991] hover:bg-[#273a75]'
                         }`}
                       >
@@ -611,7 +611,7 @@ export const DashboardLandingView: React.FC<DashboardLandingViewProps> = ({
                       <button
                         type="button"
                         onClick={onCreateTest}
-                        className="shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm bg-[#7cb342] hover:bg-[#6da038] text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm bg-[#0F7F5A] hover:bg-[#0C6B4B] dark:bg-[#128A62] dark:hover:bg-[#16A072] text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                       >
                         <FolderOpen className="w-3.5 h-3.5 shrink-0" />
                         <span>Open</span>
@@ -621,7 +621,7 @@ export const DashboardLandingView: React.FC<DashboardLandingViewProps> = ({
                         type="button"
                         disabled={isDownloading}
                         onClick={() => void onDownloadBank(item)}
-                        className="shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm bg-[#324991] hover:bg-[#273a75] disabled:opacity-60 text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="shrink-0 w-[120px] min-w-[120px] min-h-[36px] px-3 py-1.5 rounded-sm bg-[#324991] hover:bg-[#273a75] disabled:opacity-60 text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                       >
                         <CloudDownload className="w-3.5 h-3.5 shrink-0" />
                         <span>

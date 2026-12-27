@@ -7,6 +7,7 @@ import React from 'react';
 import {
   BookOpen,
   ChevronRight,
+  Gamepad2,
   Layers,
   Sparkles,
   Video,
@@ -52,6 +53,13 @@ const MENU_ITEMS: Array<{
     subtitle: 'Topic-wise pearls',
     icon: Sparkles,
     iconTone: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+  },
+  {
+    id: 'drills',
+    label: 'Drills',
+    subtitle: 'Interactive recall mini-games',
+    icon: Gamepad2,
+    iconTone: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
   },
 ];
 

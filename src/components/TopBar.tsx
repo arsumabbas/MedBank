@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { Sun, Moon, Menu, ArrowLeft, LogIn } from 'lucide-react';
+import { Sun, Moon, Menu, ArrowLeft, LogIn, Palette } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopBarProps {
@@ -20,6 +20,9 @@ interface TopBarProps {
   onOpenAuth?: () => void;
   onBack?: () => void;
   backLabel?: string;
+  titleOverride?: string;
+  onOpenDrillsTheme?: () => void;
+  onOpenFlashcardsMenu?: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -34,8 +37,12 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenAuth,
   onBack,
   backLabel,
+  titleOverride,
+  onOpenDrillsTheme,
+  onOpenFlashcardsMenu,
 }) => {
   const getTabTitle = () => {
+    if (titleOverride) return titleOverride;
     switch (currentTab) {
       case 'create':
         return 'New Test';
@@ -89,6 +96,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         return 'Books & Notes';
       case 'nuggets':
         return 'High-Yield Nuggets';
+      case 'drills':
+        return 'Drills';
       case 'menu':
         return 'Menu';
       default:
@@ -97,7 +106,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   };
 
   return (
-    <header className="min-h-13 bg-[#1B4B7A] dark:bg-[#133252] text-white border-b border-[#143A60] dark:border-[#0D233A] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none font-arial-greek sticky top-0 z-30 shadow-none transition-colors">
+    <header className="min-h-13 bg-[#324991] dark:bg-[#223266] text-white border-b border-[#273a75] dark:border-[#2e4282] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 select-none font-arial-greek sticky top-0 z-30 shadow-none transition-colors">
       {/* Left: Back Button (focused flows) or Mobile Menu Trigger & Title */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onBack ? (
@@ -176,6 +185,18 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         )}
 
+        {onOpenDrillsTheme && (
+          <button
+            type="button"
+            onClick={onOpenDrillsTheme}
+            aria-label="Themes and typography"
+            title="Theme & Font"
+            className="p-2 rounded-sm text-white/85 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+          >
+            <Palette className="w-4 h-4" />
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onToggleTheme}
@@ -185,6 +206,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4" />}
         </button>
+
+        {onOpenFlashcardsMenu && (
+          <button
+            type="button"
+            onClick={onOpenFlashcardsMenu}
+            aria-label="Flashcards settings menu"
+            title="Study Settings & Tools"
+            className="p-2 rounded-sm text-white/85 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+          >
+            <Menu className="w-4.5 h-4.5" />
+          </button>
+        )}
       </div>
     </header>
   );

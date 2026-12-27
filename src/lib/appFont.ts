@@ -23,7 +23,7 @@ export const APP_FONT_STORAGE_KEY = 'qbank_app_font_family';
 export const APP_FONT_OPTIONS: AppFontOption[] = [
   {
     id: 'arial-greek',
-    label: 'Arial Greek',
+    label: 'Prometric',
     previewClass: 'font-preview-arial-greek',
   },
   {

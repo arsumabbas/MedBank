@@ -81,6 +81,7 @@ interface NotebookFlashcardsProps {
   isDark?: boolean;
   onToggleTheme?: () => void;
   onNotify?: (msg: string) => void;
+  openSettingsSignal?: number;
 }
 
 export const NotebookFlashcards: React.FC<NotebookFlashcardsProps> = ({
@@ -105,6 +106,7 @@ export const NotebookFlashcards: React.FC<NotebookFlashcardsProps> = ({
   isDark,
   onToggleTheme,
   onNotify,
+  openSettingsSignal,
 }) => {
   const [activeTab, setActiveTab] = useState<'notebook' | 'flashcards'>(initialTab);
 
@@ -159,7 +161,7 @@ export const NotebookFlashcards: React.FC<NotebookFlashcardsProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setActiveTab('notebook')}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer bg-[#1963b3] text-white shadow-xs"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer bg-[#324991] hover:bg-[#273a75] text-white shadow-xs"
             >
               <BookMarked className="w-4 h-4 shrink-0" />
               <span>My Notebook ({notebookEntries.length})</span>
@@ -298,6 +300,7 @@ export const NotebookFlashcards: React.FC<NotebookFlashcardsProps> = ({
           isDark={isDark}
           onToggleTheme={onToggleTheme}
           onNotify={onNotify}
+          openSettingsSignal={openSettingsSignal}
         />
       )}
 
@@ -384,7 +387,7 @@ export const NotebookFlashcards: React.FC<NotebookFlashcardsProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded bg-[#1b4e89] hover:bg-blue-800 text-white font-bold"
+                  className="px-4 py-1.5 rounded bg-[#324991] hover:bg-[#273a75] text-white font-bold cursor-pointer"
                 >
                   Save Note
                 </button>

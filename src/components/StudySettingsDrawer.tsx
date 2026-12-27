@@ -8,6 +8,7 @@ import {
   AlignCenter,
   AlignLeft,
   Check,
+  CheckCircle2,
   Clock,
   EyeOff,
   Info,
@@ -741,6 +742,14 @@ export const StudySettingsDrawer: React.FC<StudySettingsDrawerProps> = ({
                   checked={settings.showKeyboardHints}
                   onToggle={() => update({ showKeyboardHints: !settings.showKeyboardHints })}
                   icon={<Keyboard className="w-4 h-4" />}
+                />
+
+                <ToggleRow
+                  label="Submit Feedback Animation"
+                  desc="Show brief animated check badge on top right of card"
+                  checked={settings.showReviewFeedback}
+                  onToggle={() => update({ showReviewFeedback: !settings.showReviewFeedback })}
+                  icon={<CheckCircle2 className="w-4 h-4" />}
                 />
               </div>
 

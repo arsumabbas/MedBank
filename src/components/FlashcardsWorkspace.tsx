@@ -211,6 +211,7 @@ interface FlashcardsWorkspaceProps {
   isDark?: boolean;
   onToggleTheme?: () => void;
   onNotify?: (msg: string) => void;
+  openSettingsSignal?: number;
 }
 
 interface UndoEntry {
@@ -405,6 +406,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
   isDark = false,
   onToggleTheme,
   onNotify,
+  openSettingsSignal = 0,
 }) => {
   const isOwner = authUser?.isOwner === true;
   const apkgProgressScope = storageScope || 'guest';
@@ -486,6 +488,13 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
   const [showCardInfo, setShowCardInfo] = useState(false);
   const [showFontPopover, setShowFontPopover] = useState(false);
   const [showStudyMenu, setShowStudyMenu] = useState(false);
+
+  useEffect(() => {
+    if (openSettingsSignal > 0) {
+      setShowStudyMenu(true);
+    }
+  }, [openSettingsSignal]);
+
   const [studyAppearance, setStudyAppearance] = useState<StudyAppearanceSettings>(() =>
     loadStoredStudyAppearance()
   );
@@ -502,7 +511,44 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     easy: 0,
   });
   const [clockTick, setClockTick] = useState<number>(() => Date.now());
+  const [reviewFeedback, setReviewFeedback] = useState<{
+    id: number;
+    rating: FlashcardRating;
+  } | null>(null);
+  const feedbackTimerRef = useRef<number | null>(null);
+  const pendingAdvanceTimerRef = useRef<number | null>(null);
+  const pendingRateRef = useRef<{
+    rating: FlashcardRating;
+    cardId: string;
+  } | null>(null);
+  const feedbackSeqRef = useRef(0);
   const typedInputRef = useRef<HTMLInputElement | null>(null);
+
+  const clearReviewFeedbackTimers = useCallback((clearBadge = false) => {
+    if (pendingAdvanceTimerRef.current !== null) {
+      window.clearTimeout(pendingAdvanceTimerRef.current);
+      pendingAdvanceTimerRef.current = null;
+    }
+    pendingRateRef.current = null;
+    if (clearBadge) {
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = null;
+      }
+      setReviewFeedback(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (pendingAdvanceTimerRef.current !== null) {
+        window.clearTimeout(pendingAdvanceTimerRef.current);
+      }
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   // Modals
   const [showDeckModal, setShowDeckModal] = useState(false);
@@ -1242,6 +1288,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     setUndoStack([]);
     setRedoStack([]);
     setSessionReviewed({ again: 0, hard: 0, good: 0, easy: 0 });
+    clearReviewFeedbackTimers(true);
     try {
       if (typeof window !== 'undefined' && !pushedStudyHistoryRef.current) {
         window.history.pushState(
@@ -1269,6 +1316,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     setStudyAllMode(false);
     setUndoStack([]);
     setRedoStack([]);
+    clearReviewFeedbackTimers(true);
     if (pushedStudyHistoryRef.current) {
       pushedStudyHistoryRef.current = false;
       if (!fromPopState && typeof window !== 'undefined') {
@@ -1293,14 +1341,13 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     return () => window.removeEventListener('popstate', onPopState);
   }, [studyingDeckId, exitStudyMode]);
 
-  const handleRate = useCallback(
-    (rating: FlashcardRating) => {
-      if (!activeCard) return;
+  const commitCardRate = useCallback(
+    (card: Flashcard, rating: FlashcardRating) => {
       const now = Date.now();
-      const opts = getEffectiveDeckOptions(activeCard.deckId || studyingDeck?.id || null);
-      const updated = applyAnkiRating(activeCard, rating, now, opts);
+      const opts = getEffectiveDeckOptions(card.deckId || studyingDeck?.id || null);
+      const updated = applyAnkiRating(card, rating, now, opts);
 
-      setUndoStack((prev) => [...prev.slice(-20), { previousCard: activeCard, updatedCard: updated, rating }]);
+      setUndoStack((prev) => [...prev.slice(-20), { previousCard: card, updatedCard: updated, rating }]);
       setRedoStack([]);
       setSessionReviewed((prev) => ({ ...prev, [rating]: prev[rating] + 1 }));
       commitCardUpdate(updated);
@@ -1318,10 +1365,60 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
       setShowCardInfo(false);
       setActiveCardId(nextCard?.id || null);
     },
-    [activeCard, commitCardUpdate, studyingCards, studyAllMode, getEffectiveDeckOptions, studyingDeck?.id]
+    [commitCardUpdate, studyingCards, studyAllMode, getEffectiveDeckOptions, studyingDeck?.id]
+  );
+
+  const handleRate = useCallback(
+    (rating: FlashcardRating) => {
+      if (!activeCard) return;
+
+      // Ignore duplicate clicks on the same card while the brief submit beat plays
+      if (
+        pendingAdvanceTimerRef.current !== null &&
+        pendingRateRef.current?.cardId === activeCard.id
+      ) {
+        return;
+      }
+
+      if (!studyAppearance.showReviewFeedback) {
+        clearReviewFeedbackTimers(true);
+        commitCardRate(activeCard, rating);
+        return;
+      }
+
+      const cardSnapshot = activeCard;
+      const nextId = ++feedbackSeqRef.current;
+
+      if (pendingAdvanceTimerRef.current !== null) {
+        window.clearTimeout(pendingAdvanceTimerRef.current);
+        pendingAdvanceTimerRef.current = null;
+      }
+      if (feedbackTimerRef.current !== null) {
+        window.clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = null;
+      }
+
+      setReviewFeedback({ id: nextId, rating });
+      pendingRateRef.current = { rating, cardId: cardSnapshot.id };
+
+      // Brief tactile beat so the animated checkmark appears on the current card before advancing
+      pendingAdvanceTimerRef.current = window.setTimeout(() => {
+        pendingAdvanceTimerRef.current = null;
+        pendingRateRef.current = null;
+        commitCardRate(cardSnapshot, rating);
+      }, 280);
+
+      // Keep the feedback badge gently visible on the top right for ~1.95s total
+      feedbackTimerRef.current = window.setTimeout(() => {
+        feedbackTimerRef.current = null;
+        setReviewFeedback((prev) => (prev && prev.id === nextId ? null : prev));
+      }, 1950);
+    },
+    [activeCard, studyAppearance.showReviewFeedback, clearReviewFeedbackTimers, commitCardRate]
   );
 
   const handleUndo = useCallback(() => {
+    clearReviewFeedbackTimers(true);
     if (undoStack.length === 0) return;
     const last = undoStack[undoStack.length - 1];
     setUndoStack((prev) => prev.slice(0, -1));
@@ -1335,7 +1432,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
     setShowAnswer(false);
     setTypedAnswer('');
     setShowCardInfo(false);
-  }, [undoStack, commitCardUpdate]);
+  }, [undoStack, commitCardUpdate, clearReviewFeedbackTimers]);
 
   const handleRedo = useCallback(() => {
     if (redoStack.length === 0) return;
@@ -2241,7 +2338,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
           )}
 
           {/* Clean, Zero-Collision Anki-Style Responsive Study Header */}
-          <header className="study-header relative z-30 bg-[#1B4B7A] dark:bg-[#133252] text-white border-b border-[#143A60] dark:border-[#0D233A] px-1.5 sm:px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 min-h-[58px] flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 select-none shadow-none">
+          <header className="study-header relative z-30 bg-[#324991] dark:bg-[#223266] text-white border-b border-[#273a75] dark:border-[#2e4282] px-1.5 sm:px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 min-h-[58px] flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 select-none shadow-none">
             {/* Left Slot: Back Button + Deck Name with Queue Counters Directly Below (Anki-style) */}
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
               <button
@@ -2716,7 +2813,46 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                 </div>
               </div>
             ) : (
-              <div className={`w-full ${studyWidthClass} mx-auto flex-1 flex flex-col`}>
+              <div className={`w-full ${studyWidthClass} mx-auto flex-1 flex flex-col relative`}>
+                {reviewFeedback && studyAppearance.showReviewFeedback && (() => {
+                  const tone =
+                    reviewFeedback.rating === 'again'
+                      ? 'bg-rose-500/80 border-rose-600/35 text-white'
+                      : reviewFeedback.rating === 'hard'
+                      ? 'bg-amber-500/80 border-amber-600/35 text-white'
+                      : reviewFeedback.rating === 'easy'
+                      ? 'bg-sky-500/80 border-sky-600/35 text-white'
+                      : 'bg-emerald-500/80 border-emerald-600/35 text-white';
+                  return (
+                    <div
+                      key={reviewFeedback.id}
+                      role="status"
+                      aria-live="polite"
+                      aria-label="Review saved"
+                      className={`review-feedback-badge pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-xl border backdrop-blur-[2px] flex items-center justify-center shadow-none select-none ${tone}`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="review-feedback-ring absolute inset-0 rounded-xl border-2 border-white/50"
+                      />
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="w-6 h-6 sm:w-7 sm:h-7"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 12.5l4.5 4.5L19 7.5"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="review-feedback-check-path"
+                        />
+                      </svg>
+                    </div>
+                  );
+                })()}
                 <div
                   onClick={(e) => {
                     if (!studyAppearance.tapToFlip || showAnswer) return;
@@ -2726,7 +2862,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                     if (window.getSelection()?.toString()) return;
                     setShowAnswer(true);
                   }}
-                  className={`study-card-surface flex-1 w-full rounded-xl border border-[#DDE2EB] dark:border-[#232B38] bg-white dark:bg-[#131822] px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col shadow-none ${
+                  className={`study-card-surface relative flex-1 w-full rounded-xl border border-[#DDE2EB] dark:border-[#232B38] bg-white dark:bg-[#131822] px-4 sm:px-8 lg:px-12 py-4 sm:py-6 flex flex-col shadow-none ${
                     studyAppearance.textAlign === 'center' ? 'text-center' : ''
                   } ${studyAppearance.tapToFlip && !showAnswer ? 'cursor-pointer' : ''}`}
                 >
@@ -3036,7 +3172,7 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAnswer(true)}
-                    className="study-show-answer-btn w-full min-h-[54px] rounded-lg bg-[#1B4B7A] hover:bg-[#153D65] dark:bg-[#23578A] dark:hover:bg-[#2B66A1] active:scale-[0.995] text-white text-base font-bold tracking-[0.01em] transition-colors shadow-none cursor-pointer"
+                    className="study-show-answer-btn w-full min-h-[54px] rounded-lg bg-[#324991] hover:bg-[#273a75] dark:bg-[#223266] dark:hover:bg-[#2b3f7d] active:scale-[0.995] text-white text-base font-bold tracking-[0.01em] transition-colors shadow-none cursor-pointer"
                   >
                     Show Answer
                   </button>
@@ -3508,8 +3644,8 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
                           }}
                           className={`select-none grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_64px_64px_64px_96px] items-center gap-2.5 sm:gap-3 px-4 sm:px-5 ${
                             isSubdeck ? 'py-3' : 'py-3.5'
-                          } rounded-xl border transition-colors duration-150 ${tileSurface} ${
-                            isPressing ? 'scale-[0.99] ring-2 ring-[#234B82]/35 dark:ring-[#5E8ED4]/35 bg-[#EEF3F9] dark:bg-[#1D2534]' : ''
+                          } rounded-xl border transition-[transform,background-color] duration-100 ${tileSurface} ${
+                            isPressing ? 'scale-[0.985] bg-[#EEF2F7] dark:bg-[#1C2433]' : ''
                           }`}
                         >
                           {/* Tree Caret + Icon + Deck Title */}
@@ -4566,6 +4702,27 @@ export const FlashcardsWorkspace: React.FC<FlashcardsWorkspaceProps> = ({
         target={renameTarget}
         onRename={(deck, newName) => void handleRenameDeck(deck, newName)}
         onClose={() => setRenameTarget(null)}
+      />
+
+      <StudySettingsDrawer
+        isOpen={showStudyMenu}
+        onClose={() => setShowStudyMenu(false)}
+        settings={studyAppearance}
+        onChangeSettings={setStudyAppearance}
+        cardFontSize={cardFontSize}
+        onChangeFontSize={setCardFontSize}
+        deckName="Flashcards"
+        canUndo={false}
+        hasActiveCard={false}
+        isSpeaking={false}
+        onUndo={() => {}}
+        onEditCard={() => {}}
+        onToggleCardInfo={() => {}}
+        onAddCard={() => openNewCardModal()}
+        onReadAloud={() => {}}
+        onStopSpeaking={() => {}}
+        isDark={isDark}
+        onToggleTheme={onToggleTheme}
       />
     </>
   );
