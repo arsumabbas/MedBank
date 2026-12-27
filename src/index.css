@@ -1,0 +1,650 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-arial-greek);
+  --font-display: var(--font-arial-greek);
+  --font-mono: var(--font-arial-greek);
+  --font-serif: var(--font-arial-greek);
+}
+
+@layer base {
+  :root,
+  :root[data-app-font="arial-greek"] {
+    --font-arial-greek: "Arial Greek", Arial, Helvetica, sans-serif;
+    --font-inter: var(--font-arial-greek);
+    --font-display: var(--font-arial-greek);
+    --font-mono-ui: var(--font-arial-greek);
+  }
+
+  :root[data-app-font="inter"] {
+    --font-arial-greek: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  :root[data-app-font="sf-pro"] {
+    --font-arial-greek: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  }
+
+  :root[data-app-font="source-sans"] {
+    --font-arial-greek: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  }
+
+  :root[data-app-font="roboto"] {
+    --font-arial-greek: "Roboto", "Segoe UI", Arial, sans-serif;
+  }
+
+  :root[data-app-font="open-sans"] {
+    --font-arial-greek: "Open Sans", "Segoe UI", Arial, sans-serif;
+  }
+
+  * {
+    font-family: var(--font-arial-greek);
+  }
+
+  html, body {
+    font-family: var(--font-arial-greek);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: text;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, [role="button"], input, select, textarea, label {
+    font-family: var(--font-arial-greek);
+    touch-action: manipulation;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-arial-greek);
+  }
+}
+
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.925rem;
+  --text-sm--line-height: 1.5;
+}
+
+/* Unified Arial Greek typography across all utility classes (no slab/secondary fonts) */
+.font-display,
+.font-inter,
+.font-arial-greek,
+.font-mono,
+.font-serif {
+  font-family: var(--font-arial-greek);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-arial-greek);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-question-card,
+.font-question-card * {
+  font-family: "Inter", "Arial Greek", Arial, Helvetica, sans-serif;
+}
+
+/* Font selector preview classes (unlayered so they override @layer base font rule) */
+.font-preview-arial-greek {
+  font-family: "Arial Greek", Arial, Helvetica, sans-serif;
+}
+
+.font-preview-inter {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-preview-sf-pro {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+}
+
+.font-preview-source-sans {
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+
+.font-preview-roboto {
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+}
+
+.font-preview-open-sans {
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* Question text selection highlights */
+::selection {
+  background-color: #b4d5fe;
+  color: #0f172a;
+}
+
+.highlight-yellow {
+  background-color: #fef08a;
+  color: #1c1917;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.highlight-pink {
+  background-color: #fbcfe8;
+  color: #1c1917;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.highlight-blue {
+  background-color: #bae6fd;
+  color: #1c1917;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Strike-through for eliminated options */
+.option-struck {
+  text-decoration: line-through;
+  opacity: 0.55;
+  filter: grayscale(40%);
+}
+
+/* Exam custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =====================================================================
+ * Whole-App Color Themes (paired seamlessly with Light & Dark modes)
+ * ===================================================================== */
+
+:root[data-app-theme="barbie"] {
+  --theme-primary: #db2777;
+  --theme-primary-hover: #be185d;
+  --theme-primary-border: #9d174d;
+  --theme-primary-dark: #831843;
+  --theme-primary-dark-border: #9d174d;
+  --theme-accent-text: #be185d;
+  --theme-accent-dark-text: #f9a8d4;
+  --theme-bg-start: #fff7fb;
+  --theme-bg-end: #fce7f3;
+  --theme-selection: #fbcfe8;
+  --theme-bg-dark: #190d14;
+}
+
+:root[data-app-theme="blue"] {
+  --theme-primary: #0369a1;
+  --theme-primary-hover: #075985;
+  --theme-primary-border: #0c4a6e;
+  --theme-primary-dark: #0c4a6e;
+  --theme-primary-dark-border: #0369a1;
+  --theme-accent-text: #0369a1;
+  --theme-accent-dark-text: #7dd3fc;
+  --theme-bg-start: #f8fcff;
+  --theme-bg-end: #e0f2fe;
+  --theme-selection: #bae6fd;
+  --theme-bg-dark: #0a1420;
+}
+
+:root[data-app-theme="grey"] {
+  --theme-primary: #475569;
+  --theme-primary-hover: #334155;
+  --theme-primary-border: #1e293b;
+  --theme-primary-dark: #1e293b;
+  --theme-primary-dark-border: #334155;
+  --theme-accent-text: #334155;
+  --theme-accent-dark-text: #cbd5e1;
+  --theme-bg-start: #f8fafc;
+  --theme-bg-end: #e2e8f0;
+  --theme-selection: #cbd5e1;
+  --theme-bg-dark: #0f1115;
+}
+
+:root[data-app-theme="emerald"] {
+  --theme-primary: #059669;
+  --theme-primary-hover: #047857;
+  --theme-primary-border: #065f46;
+  --theme-primary-dark: #064e3b;
+  --theme-primary-dark-border: #047857;
+  --theme-accent-text: #047857;
+  --theme-accent-dark-text: #6ee7b7;
+  --theme-bg-start: #f4fdf9;
+  --theme-bg-end: #d1fae5;
+  --theme-selection: #a7f3d0;
+  --theme-bg-dark: #091713;
+}
+
+:root[data-app-theme="lavender"] {
+  --theme-primary: #7c3aed;
+  --theme-primary-hover: #6d28d9;
+  --theme-primary-border: #5b21b6;
+  --theme-primary-dark: #4c1d95;
+  --theme-primary-dark-border: #6d28d9;
+  --theme-accent-text: #6d28d9;
+  --theme-accent-dark-text: #c4b5fd;
+  --theme-bg-start: #fbf8ff;
+  --theme-bg-end: #ede9fe;
+  --theme-selection: #ddd6fe;
+  --theme-bg-dark: #130e1f;
+}
+
+:root[data-app-theme="amber"] {
+  --theme-primary: #d97706;
+  --theme-primary-hover: #b45309;
+  --theme-primary-border: #92400e;
+  --theme-primary-dark: #78350f;
+  --theme-primary-dark-border: #b45309;
+  --theme-accent-text: #b45309;
+  --theme-accent-dark-text: #fcd34d;
+  --theme-bg-start: #fffcf5;
+  --theme-bg-end: #fef3c7;
+  --theme-selection: #fde68a;
+  --theme-bg-dark: #19130a;
+}
+
+:root[data-palette-override="true"] ::selection {
+  background-color: var(--theme-selection);
+  color: #0f172a;
+}
+
+:root[data-palette-override="true"] [class~="bg-[#324991]"],
+:root[data-palette-override="true"] [class~="bg-[#1963b3]"],
+:root[data-palette-override="true"] [class~="bg-[#2d62a3]"] {
+  background-color: var(--theme-primary) !important;
+}
+
+:root[data-palette-override="true"] [class~="hover:bg-[#273a75]"]:hover,
+:root[data-palette-override="true"] [class~="hover:bg-blue-700"]:hover {
+  background-color: var(--theme-primary-hover) !important;
+}
+
+:root[data-palette-override="true"] [class~="border-[#253770]"],
+:root[data-palette-override="true"] [class~="border-[#273a75]"],
+:root[data-palette-override="true"] [class~="border-[#324991]"] {
+  border-color: var(--theme-primary-border) !important;
+}
+
+:root[data-palette-override="true"] [class~="hover:border-[#324991]"]:hover,
+:root[data-palette-override="true"] [class~="focus:border-[#324991]"]:focus {
+  border-color: var(--theme-primary) !important;
+}
+
+:root[data-palette-override="true"] [class~="text-[#324991]"],
+:root[data-palette-override="true"] [class~="text-[#1963b3]"],
+:root[data-palette-override="true"] [class~="text-[#2d62a3]"] {
+  color: var(--theme-accent-text) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:bg-[#213163]"],
+:root[data-palette-override="true"].dark [class~="dark:bg-[#223266]"] {
+  background-color: var(--theme-primary-dark) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:border-[#2e4282]"] {
+  border-color: var(--theme-primary-dark-border) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:text-blue-400"],
+:root[data-palette-override="true"].dark [class~="dark:text-blue-300"],
+:root[data-palette-override="true"].dark [class~="dark:text-blue-200"] {
+  color: var(--theme-accent-dark-text) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:border-blue-400"],
+:root[data-palette-override="true"].dark [class~="dark:border-[#4b64b3]"] {
+  border-color: var(--theme-accent-dark-text) !important;
+}
+
+:root[data-palette-override="true"] [class~="bg-[#388be3]"] {
+  background-color: var(--theme-primary) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="bg-[#388be3]"] {
+  background-color: var(--theme-accent-dark-text) !important;
+}
+
+:root[data-palette-override="true"] [class~="bg-[#324991]/14"] {
+  background-color: color-mix(in srgb, var(--theme-primary) 14%, transparent) !important;
+}
+
+:root[data-palette-override="true"] [class~="ring-[#324991]/15"] {
+  --tw-ring-color: color-mix(in srgb, var(--theme-primary) 22%, transparent) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:bg-blue-400/20"] {
+  background-color: color-mix(in srgb, var(--theme-accent-dark-text) 20%, transparent) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:ring-blue-300/20"] {
+  --tw-ring-color: color-mix(in srgb, var(--theme-accent-dark-text) 28%, transparent) !important;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+:root[data-palette-override="true"]:not(.dark) [class~="from-[#fbfbfb]"][class~="to-[#d7ddeb]"] {
+  background-image: linear-gradient(to bottom, var(--theme-bg-start), var(--theme-bg-end)) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="from-[#fbfbfb]"][class~="to-[#d7ddeb]"],
+:root[data-palette-override="true"].dark [class~="dark:bg-slate-950"] {
+  background-image: none !important;
+  background-color: var(--theme-bg-dark) !important;
+}
+
+:root[data-palette-override="true"].dark [class~="dark:bg-slate-950"] [class~="dark:bg-slate-950"] {
+  background-color: var(--theme-bg-dark) !important;
+}
+
+:root[data-palette-override="true"].dark ::selection {
+  background-color: color-mix(in srgb, var(--theme-accent-dark-text) 32%, transparent);
+  color: #f8fafc;
+}
+
+/* =====================================================================
+ * Apple Light & Apple Dark — Exact Default Colors, Apple SF Pro UI
+ * ===================================================================== */
+
+:root[data-ui-style="apple"] {
+  --font-arial-greek: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", system-ui, "Segoe UI", sans-serif;
+  --font-apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", system-ui, "Segoe UI", sans-serif;
+  --font-sans: var(--font-arial-greek);
+  --font-display: var(--font-apple-display);
+  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-hairline-light: rgba(15, 23, 42, 0.10);
+  --apple-hairline-dark: rgba(255, 255, 255, 0.11);
+  --apple-shadow-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.07);
+  --apple-shadow-dark: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.48);
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+:root[data-ui-style="apple"] body {
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apple SF Pro Display headings — crisp Semibold weight & optical negative tracking */
+:root[data-ui-style="apple"] h1,
+:root[data-ui-style="apple"] h2 {
+  font-family: var(--font-apple-display);
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: 1.2;
+}
+
+:root[data-ui-style="apple"] h3 {
+  font-family: var(--font-apple-display);
+  font-weight: 600;
+  letter-spacing: -0.017em;
+  line-height: 1.28;
+}
+
+:root[data-ui-style="apple"] h4 {
+  font-family: var(--font-apple-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+}
+
+:root[data-ui-style="apple"] button,
+:root[data-ui-style="apple"] [role="button"],
+:root[data-ui-style="apple"] select,
+:root[data-ui-style="apple"] input,
+:root[data-ui-style="apple"] textarea {
+  letter-spacing: -0.005em;
+  transition-timing-function: var(--apple-ease);
+}
+
+:root[data-ui-style="apple"] button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+:root[data-ui-style="apple"] input:focus-visible,
+:root[data-ui-style="apple"] select:focus-visible,
+:root[data-ui-style="apple"] textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(50, 73, 145, 0.22);
+}
+
+:root[data-ui-style="apple"].dark input:focus-visible,
+:root[data-ui-style="apple"].dark select:focus-visible,
+:root[data-ui-style="apple"].dark textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.30);
+}
+
+/* Signature Apple continuous rounded corners (without breaking joined inputs) */
+:root[data-ui-style="apple"] [class~="rounded-sm"] {
+  border-radius: 12px;
+}
+
+:root[data-ui-style="apple"] button[class~="rounded-sm"],
+:root[data-ui-style="apple"] a[class~="rounded-sm"],
+:root[data-ui-style="apple"] input[class~="rounded-sm"],
+:root[data-ui-style="apple"] select[class~="rounded-sm"],
+:root[data-ui-style="apple"] textarea[class~="rounded-sm"] {
+  border-radius: 10px;
+}
+
+:root[data-ui-style="apple"] span[class~="rounded-sm"] {
+  border-radius: 7px;
+}
+
+/* Preserve seamlessly joined search inputs & buttons */
+:root[data-ui-style="apple"] [class~="rounded-l-sm"][class~="rounded-r-none"] {
+  border-radius: 10px 0 0 10px !important;
+}
+
+:root[data-ui-style="apple"] [class~="rounded-r-sm"][class~="rounded-l-none"] {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+/* Delicate Apple hairline borders & ambient elevation — exact default colors */
+:root[data-ui-style="apple"]:not(.dark) [class~="border-slate-300"] {
+  border-color: var(--apple-hairline-light);
+}
+
+:root[data-ui-style="apple"]:not(.dark) [class~="border-slate-200"] {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-ui-style="apple"].dark [class~="dark:border-slate-800"],
+:root[data-ui-style="apple"].dark [class~="dark:border-slate-700"] {
+  border-color: var(--apple-hairline-dark);
+}
+
+:root[data-ui-style="apple"]:not(.dark) [class~="bg-white"][class~="rounded-sm"]:not(button):not(a):not(input):not(select):not(textarea) {
+  box-shadow: var(--apple-shadow-light);
+}
+
+:root[data-ui-style="apple"].dark [class~="dark:bg-slate-900"][class~="rounded-sm"]:not(button):not(a):not(input):not(select):not(textarea) {
+  box-shadow: var(--apple-shadow-dark);
+}
+
+/* Subtle iOS / macOS translucent vibrancy on navigation & exam chrome */
+:root[data-ui-style="apple"] header,
+:root[data-ui-style="apple"] footer,
+:root[data-ui-style="apple"] nav[aria-label="Primary bottom navigation"] {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+:root[data-ui-style="apple"]:not(.dark) header[class~="bg-[#324991]"],
+:root[data-ui-style="apple"]:not(.dark) footer[class~="bg-[#324991]"] {
+  background-color: rgba(50, 73, 145, 0.92);
+}
+
+:root[data-ui-style="apple"].dark header[class~="dark:bg-[#213163]"],
+:root[data-ui-style="apple"].dark footer[class~="dark:bg-[#213163]"] {
+  background-color: rgba(33, 49, 99, 0.90);
+}
+
+:root[data-ui-style="apple"]:not(.dark) nav[aria-label="Primary bottom navigation"] {
+  background-color: rgba(255, 255, 255, 0.80);
+  border-top-color: var(--apple-hairline-light);
+  box-shadow: 0 -1px 0 rgba(15, 23, 42, 0.04), 0 -6px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-ui-style="apple"].dark nav[aria-label="Primary bottom navigation"] {
+  background-color: rgba(15, 23, 42, 0.78);
+  border-top-color: var(--apple-hairline-dark);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06), 0 -8px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Refined Apple scrollbar */
+:root[data-ui-style="apple"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:root[data-ui-style="apple"] ::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Native-style horizontal swipe transition animations */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+@keyframes swipeEnterFromRight {
+  from {
+    opacity: 0.65;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes swipeEnterFromLeft {
+  from {
+    opacity: 0.65;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.swipe-enter-from-right {
+  animation: swipeEnterFromRight 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+.swipe-enter-from-left {
+  animation: swipeEnterFromLeft 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-enter-from-right,
+  .swipe-enter-from-left {
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   Flashcard Study Screen: Dynamic Reading Font, Line Spacing & Custom Themes
+   ========================================================================= */
+
+.study-screen-root .study-card-surface,
+.study-screen-root .study-card-surface *,
+.study-screen-root .font-question-card,
+.study-screen-root .font-question-card * {
+  font-family: var(--study-font, var(--font-arial-greek));
+}
+
+.study-screen-root .study-card-surface p,
+.study-screen-root .study-card-surface li,
+.study-screen-root .study-card-surface .study-leading {
+  line-height: var(--study-leading, 1.65);
+}
+
+.study-screen-root[data-study-custom-theme="true"] {
+  background-color: var(--study-bg) !important;
+  color: var(--study-text) !important;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-header {
+  background-color: var(--study-header) !important;
+  color: var(--study-header-text) !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-header button,
+.study-screen-root[data-study-custom-theme="true"] .study-header span {
+  color: inherit;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface {
+  background-color: var(--study-card) !important;
+  border-color: var(--study-border) !important;
+  color: var(--study-text) !important;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface h1,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface h2,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface h3,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface p,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface li,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface strong,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface td,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface th,
+.study-screen-root[data-study-custom-theme="true"] .study-card-surface div:not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-amber"]):not([class*="bg-sky"]) {
+  color: var(--study-text);
+  border-color: var(--study-border);
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-footer {
+  background-color: var(--study-card) !important;
+  border-color: var(--study-border) !important;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-show-answer-btn {
+  background-color: var(--study-accent) !important;
+  color: var(--study-accent-text) !important;
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-show-answer-btn:hover {
+  filter: brightness(0.92);
+}
+
+.study-screen-root[data-study-custom-theme="true"] .study-hint-bar {
+  color: var(--study-muted) !important;
+}
+
+

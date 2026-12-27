@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-16T12:09:26.206Z",
+  "valid": true,
+  "summary": {
+    "slug": "xlsx-v2-multimedia",
+    "name": "XLSX v2 Multimedia Bank",
+    "step": "Step 2 CK",
+    "version": "2.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 1,
+    "errorCount": 0,
+    "warningCount": 0,
+    "embeddedMediaCount": 4,
+    "totalMediaAttachments": 4,
+    "optionCountRange": {
+      "min": 8,
+      "max": 8
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": [],
+  "sqliteVerification": {
+    "outputPath": "scripts/qbank-converter/test-output/v2-multimedia.sqlite",
+    "schemaVersion": 2,
+    "sizeBytes": 69632,
+    "integrityCheck": "ok",
+    "foreignKeyIssues": 0,
+    "metaQuestionCount": 1,
+    "readbackQuestionCount": 1,
+    "requiredFieldsValid": true,
+    "jsonValid": true,
+    "expectedMediaCount": 4,
+    "mediaVerifiedCount": 4
+  }
+}

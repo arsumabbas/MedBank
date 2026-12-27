@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-16T12:09:27.990Z",
+  "valid": false,
+  "summary": {
+    "slug": "bad-peer",
+    "name": "Bad Peer",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 1,
+    "errorCount": 3,
+    "warningCount": 0,
+    "embeddedMediaCount": 0,
+    "totalMediaAttachments": 0,
+    "optionCountRange": {
+      "min": 2,
+      "max": 2
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "FAIL"
+  },
+  "errors": [
+    {
+      "code": "MISSING_META_COLUMN",
+      "questionId": null,
+      "rowNumber": null,
+      "field": "description",
+      "message": "Worksheet \"QBank_Meta\" is missing column \"description\"."
+    },
+    {
+      "code": "INVALID_PEER_PERCENTAGE",
+      "questionId": "BAD-PEER-1",
+      "rowNumber": 2,
+      "field": "options",
+      "message": "BAD-PEER-1: option \"A\" has invalid peerPercentage (120). Expected null or a number between 0 and 100."
+    },
+    {
+      "code": "INVALID_PEER_PERCENTAGE",
+      "questionId": "BAD-PEER-1",
+      "rowNumber": 2,
+      "field": "options",
+      "message": "BAD-PEER-1: option \"B\" has invalid peerPercentage (-5). Expected null or a number between 0 and 100."
+    }
+  ],
+  "warnings": []
+}

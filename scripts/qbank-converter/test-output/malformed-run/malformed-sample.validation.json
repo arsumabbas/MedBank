@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-16T12:09:19.407Z",
+  "valid": false,
+  "summary": {
+    "slug": "bad-test-qbank",
+    "name": "Malformed Test Bank",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 2,
+    "errorCount": 11,
+    "warningCount": 0,
+    "embeddedMediaCount": 0,
+    "totalMediaAttachments": 0,
+    "optionCountRange": {
+      "min": 1,
+      "max": 5
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "FAIL"
+  },
+  "errors": [
+    {
+      "code": "AMBIGUOUS_WORD_TABLE",
+      "questionId": "BAD-1001",
+      "rowNumber": null,
+      "field": "table",
+      "message": "BAD-1001: found a Word table (Col1 | Col2) inside section \"vignette\". Place lab tables under \"Lab Findings:\" (3 columns) or comparison tables under \"Comparison Table:\" / \"Explanation:\"."
+    },
+    {
+      "code": "INVALID_SUBJECT",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "subject",
+      "message": "BAD-1001: invalid subject \"Cardiology\". Allowed: Anatomy, Behavioral Science, Biochemistry, Embryology, Genetics, Immunology, Microbiology, Pathology, Pharmacology, Physiology."
+    },
+    {
+      "code": "INVALID_SYSTEM",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "system",
+      "message": "BAD-1001: invalid system \"Heart\". Allowed: General Principles, Behavioral Health, Blood & Lymphoreticular, Cardiovascular System, Endocrine System, Gastrointestinal System, Immune System, Multisystem Processes, Musculoskeletal System, Nervous System & Special Senses, Renal & Urinary System, Reproductive System, Respiratory System, Skin & Subcutaneous Tissue."
+    },
+    {
+      "code": "INVALID_DIFFICULTY",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "difficulty",
+      "message": "BAD-1001: invalid difficulty \"Extreme\". Allowed: Easy, Medium, Hard."
+    },
+    {
+      "code": "MISSING_OPTION",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "options",
+      "message": "BAD-1001: at least 2 non-empty answer options are required (found 1)."
+    },
+    {
+      "code": "INVALID_CORRECT_ANSWER",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "correct_answer",
+      "message": "BAD-1001: invalid \"correct_answer\" (\"Z\"). Must match one of the question's option IDs (A)."
+    },
+    {
+      "code": "INVALID_INCORRECT_OPTION_KEY",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "incorrect_options_explanation",
+      "message": "BAD-1001: unexpected option key \"B\" in incorrect explanations."
+    },
+    {
+      "code": "MISSING_IMAGE_ASSET",
+      "questionId": "BAD-1001",
+      "rowNumber": 2,
+      "field": "image_filename",
+      "message": "BAD-1001: referenced media file \"missing_file_not_found.png\" was not found in \"/app/applet/scripts/qbank-converter/test-output/malformed-run/malformed-sample-media\"."
+    },
+    {
+      "code": "DUPLICATE_QUESTION_ID",
+      "questionId": "BAD-1001",
+      "rowNumber": 3,
+      "field": "question_id",
+      "message": "Duplicate question ID \"BAD-1001\" (first seen at row 2, duplicated at row 3)."
+    },
+    {
+      "code": "INCORRECT_RATIONALE_FOR_CORRECT_OPTION",
+      "questionId": "BAD-1001",
+      "rowNumber": 3,
+      "field": "incorrect_options_explanation",
+      "message": "BAD-1001: contains an incorrect-option rationale for \"A\", which is marked as the correct answer."
+    },
+    {
+      "code": "MISSING_INCORRECT_RATIONALE",
+      "questionId": "BAD-1001",
+      "rowNumber": 3,
+      "field": "incorrect_options_explanation",
+      "message": "BAD-1001: missing incorrect-option explanation for option \"E\"."
+    }
+  ],
+  "warnings": []
+}

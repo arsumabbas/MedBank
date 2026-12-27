@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-16T12:09:10.605Z",
+  "valid": true,
+  "summary": {
+    "slug": "conv-step1-sample",
+    "name": "Converter Verification Step 1 QBank",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 5,
+    "errorCount": 0,
+    "warningCount": 0,
+    "embeddedMediaCount": 2,
+    "totalMediaAttachments": 2,
+    "optionCountRange": {
+      "min": 5,
+      "max": 5
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": [],
+  "sqliteVerification": {
+    "outputPath": "scripts/qbank-converter/test-output/stage1/conv-step1.sqlite",
+    "schemaVersion": 2,
+    "sizeBytes": 90112,
+    "integrityCheck": "ok",
+    "foreignKeyIssues": 0,
+    "metaQuestionCount": 5,
+    "readbackQuestionCount": 5,
+    "requiredFieldsValid": true,
+    "jsonValid": true,
+    "expectedMediaCount": 2,
+    "mediaVerifiedCount": 2
+  }
+}

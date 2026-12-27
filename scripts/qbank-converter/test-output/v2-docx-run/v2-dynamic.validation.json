@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-16T12:09:24.417Z",
+  "valid": true,
+  "summary": {
+    "slug": "conv-v2-dynamic",
+    "name": "Converter v2 Dynamic Options & Multi-Media Bank",
+    "step": "Step 2 CK",
+    "version": "2.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 2,
+    "errorCount": 0,
+    "warningCount": 0,
+    "embeddedMediaCount": 3,
+    "totalMediaAttachments": 3,
+    "optionCountRange": {
+      "min": 2,
+      "max": 28
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": []
+}

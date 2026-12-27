@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-16T12:09:23.000Z",
+  "valid": false,
+  "summary": {
+    "slug": "bad-xlsx",
+    "name": "Bad XLSX",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 1,
+    "errorCount": 6,
+    "warningCount": 0,
+    "embeddedMediaCount": 0,
+    "totalMediaAttachments": 0,
+    "optionCountRange": {
+      "min": 5,
+      "max": 5
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "FAIL"
+  },
+  "errors": [
+    {
+      "code": "MISSING_META_COLUMN",
+      "questionId": null,
+      "rowNumber": null,
+      "field": "step",
+      "message": "Worksheet \"QBank_Meta\" is missing column \"step\"."
+    },
+    {
+      "code": "MISSING_META_COLUMN",
+      "questionId": null,
+      "rowNumber": null,
+      "field": "version",
+      "message": "Worksheet \"QBank_Meta\" is missing column \"version\"."
+    },
+    {
+      "code": "MISSING_META_COLUMN",
+      "questionId": null,
+      "rowNumber": null,
+      "field": "description",
+      "message": "Worksheet \"QBank_Meta\" is missing column \"description\"."
+    },
+    {
+      "code": "INVALID_CORRECT_ANSWER",
+      "questionId": "BAD-X1",
+      "rowNumber": 2,
+      "field": "correct_answer",
+      "message": "BAD-X1: invalid \"correct_answer\" (\"Z\"). Must match one of the question's option IDs (A, B, C, D, E)."
+    },
+    {
+      "code": "MISSING_EXPLANATION",
+      "questionId": "BAD-X1",
+      "rowNumber": 2,
+      "field": "detailed_explanation",
+      "message": "BAD-X1: missing required \"detailed_explanation\"."
+    },
+    {
+      "code": "INVALID_REFERENCE",
+      "questionId": "BAD-X1",
+      "rowNumber": 2,
+      "field": "references",
+      "message": "BAD-X1: Unsafe protocol in reference \"javascript:alert(1)\"."
+    }
+  ],
+  "warnings": []
+}

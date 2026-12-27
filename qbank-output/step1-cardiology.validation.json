@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-06T10:54:08.215Z",
+  "valid": true,
+  "summary": {
+    "slug": "step1-cardiology",
+    "name": "USMLE Step 1 - Cardiology",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "totalQuestions": 5,
+    "errorCount": 0,
+    "warningCount": 0,
+    "embeddedMediaCount": 0,
+    "peerPercentagePolicy": "neutral_zero (0 on all options; no fabricated peer statistics)",
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": [],
+  "sqliteVerification": {
+    "outputPath": "qbank-output/step1-cardiology.sqlite",
+    "sizeBytes": 53248,
+    "integrityCheck": "ok",
+    "metaQuestionCount": 5,
+    "readbackQuestionCount": 5,
+    "requiredFieldsValid": true,
+    "jsonValid": true,
+    "expectedMediaCount": 0,
+    "mediaVerifiedCount": 0
+  }
+}

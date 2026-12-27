@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-16T12:09:17.407Z",
+  "valid": true,
+  "summary": {
+    "slug": "conv-step1-sample",
+    "name": "Converter Verification Step 1 QBank",
+    "step": "Step 1",
+    "version": "1.0.0",
+    "schemaVersion": 2,
+    "totalQuestions": 5,
+    "errorCount": 0,
+    "warningCount": 0,
+    "embeddedMediaCount": 2,
+    "totalMediaAttachments": 2,
+    "optionCountRange": {
+      "min": 5,
+      "max": 5
+    },
+    "peerPercentagePolicy": "nullable (null when unavailable; preserves explicit 0-100 percentages without inventing values)",
+    "status": "PASS"
+  },
+  "errors": [],
+  "warnings": []
+}

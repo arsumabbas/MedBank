@@ -1,0 +1,8 @@
+{
+  "name": "StepFlow",
+  "description": "High-yield medical QBank exam simulator with authentic UWorld-style interface, timed and tutor modes, lab values reference, calculator, and performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

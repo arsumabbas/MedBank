@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e73cc" />
+      <stop offset="100%" stop-color="#0f3f7a" />
+    </linearGradient>
+    <linearGradient id="accent" x1="160" y1="120" x2="360" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="28" y="28" width="456" height="456" rx="92" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="4" />
+  <!-- Medical Shield / Open Book Emblem -->
+  <path d="M256 98C210 98 158 112 126 132V256C126 336 184 398 256 420C328 398 386 336 386 256V132C354 112 302 98 256 98Z" fill="url(#accent)" fill-opacity="0.16" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+  <!-- Crisp Medical Cross -->
+  <rect x="234" y="156" width="44" height="128" rx="10" fill="#ffffff" />
+  <rect x="192" y="198" width="128" height="44" rx="10" fill="#ffffff" />
+  <!-- ECG Pulse Line at Base of Shield -->
+  <path d="M168 326H212L230 296L252 354L276 306L294 326H344" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
